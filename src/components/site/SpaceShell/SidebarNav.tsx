@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarMenuBadge } from "@/components/ui/sidebar";
-import { useUnreadCount } from "@/stores/useNotificationsStore";
+import { useUnreadCommunityCount, useUnreadCount } from "@/stores/useNotificationsStore";
 import { NAV_GROUPS, navItemClass, NavItem } from "./config";
 
 export function SpaceSidebarNav({
@@ -11,6 +11,7 @@ export function SpaceSidebarNav({
   onNavClick: () => void;
 }) {
   const { count: unreadCount } = useUnreadCount();
+  const { count: unreadCommunityCount } = useUnreadCommunityCount();
 
   const isLinkActive = (n: NavItem) =>
     n.exact
@@ -41,6 +42,11 @@ export function SpaceSidebarNav({
                     {item.to === "/notifications" && unreadCount > 0 && (
                       <SidebarMenuBadge className="bg-destructive text-white">
                         {unreadCount > 99 ? "99+" : unreadCount}
+                      </SidebarMenuBadge>
+                    )}
+                    {item.to === "/community/posts" && unreadCommunityCount > 0 && (
+                      <SidebarMenuBadge className="bg-destructive text-white">
+                        {unreadCommunityCount > 99 ? "99+" : unreadCommunityCount}
                       </SidebarMenuBadge>
                     )}
                   </SidebarMenuItem>

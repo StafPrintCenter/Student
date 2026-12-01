@@ -43,6 +43,21 @@ export function useUnreadCount() {
   return { count: q.data ?? 0 };
 }
 
+export function useUnreadCommunityCount() {
+  const q = useQuery({
+    queryKey: ["notifications", "unread-count", "community"],
+    queryFn: async () => {
+      const response = await studentFetch(`/api/notifications/manage/unread-count?category=community`);
+      if (!response.ok) throw await parseApiError(response, "Erreur lors du chargement du compteur communautaire.");
+      const json = (await response.json()) as { data: { unreadCount: number } };
+      return json.data.unreadCount;
+    },
+    refetchInterval: 60_000,
+    staleTime: 30_000,
+  });
+  return { count: q.data ?? 0 };
+}
+
 /** Ouvrir le détail marque la notification comme lue côté backend : on rafraîchit liste + badge. */
 function unwrapDetail(json: unknown): APINotificationDetail {
   const obj = json as Record<string, unknown>;
