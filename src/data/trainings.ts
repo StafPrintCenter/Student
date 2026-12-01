@@ -35,12 +35,7 @@ export type TrainingLevel = "Débutant" | "Intermédiaire" | "Avancé";
 
 /** Aligné sur App\Enums\EnrollmentStatus (backend) */
 export type TrainingEnrollmentStatus =
-  | "confirmed"
-  | "in_progress"
-  | "completed"
-  | "waiting_list"
-  | "cancelled"
-  | "expired";
+  "confirmed" | "in_progress" | "completed" | "waiting_list" | "cancelled" | "expired";
 
 /** Aligné sur App\Enums\PaymentStatus (backend) */
 export type TrainingPaymentStatus = "unpaid" | "partial" | "paid";
@@ -70,13 +65,19 @@ export const trainingEnrollmentStatusMap: Record<TrainingEnrollmentStatus, Statu
   confirmed: { label: "Confirmée", className: "bg-info/15 text-info border-info/40" },
   in_progress: { label: "En cours", className: "bg-primary/15 text-primary border-primary/40" },
   completed: { label: "Terminée", className: "bg-success/15 text-success border-success/40" },
-  waiting_list: { label: "Liste d'attente", className: "bg-warning/15 text-warning-foreground border-warning/40" },
+  waiting_list: {
+    label: "Liste d'attente",
+    className: "bg-warning/15 text-warning-foreground border-warning/40",
+  },
   cancelled: { label: "Annulée", className: "bg-muted text-muted-foreground border-border" },
   expired: { label: "Expirée", className: "bg-muted text-muted-foreground border-border" },
 };
 
 export const trainingPaymentStatusMap: Record<TrainingPaymentStatus, StatusBadgeConfig> = {
-  unpaid: { label: "Non payé", className: "bg-warning/15 text-warning-foreground border-warning/40" },
+  unpaid: {
+    label: "Non payé",
+    className: "bg-warning/15 text-warning-foreground border-warning/40",
+  },
   partial: { label: "Partiel", className: "bg-info/15 text-info border-info/40" },
   paid: { label: "Payé", className: "bg-success/15 text-success border-success/40" },
 };
@@ -90,6 +91,7 @@ export type APIStudentTrainingEnrollment = {
   trainingId: string;
   trainingTitle: string;
   theme: string;
+  themeSlug?: string | null;
   level: TrainingLevel;
   maxSeats: number;
   seatsRemaining: number;
@@ -113,6 +115,7 @@ export type APIPublicTrainingCatalogItem = {
   title: string;
   themeId: string;
   theme: string;
+  themeSlug: string | null;
   duration: string;
   durationHours: number;
   level: TrainingLevel;

@@ -6,3 +6,4 @@ export { ConfirmDelete, ConfirmAction, ConfirmDisconnect, PageHeader } from "./S
 export { SocialLinks } from "./SocialLinks";
 export { TurnstileField } from "./TurnstileField";
 export { UserAvatar } from "./UserAvatar";
+export { ListSearchBar } from "./ListSearchBar";

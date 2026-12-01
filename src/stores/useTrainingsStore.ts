@@ -1,40 +1,80 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { studentFetch } from "@/lib/api/resolve-url";
 import { parseApiError } from "@/lib/api/error";
-import type { APIStudentTrainingEnrollment, APIStudentTrainingDetailResponse, APIPublicTrainingCatalogItem, APIPublicTrainingDetail } from "@/data/trainings";
+import type {
+  APIStudentTrainingEnrollment,
+  APIStudentTrainingDetailResponse,
+  APIPublicTrainingCatalogItem,
+  APIPublicTrainingDetail,
+  TrainingEnrollmentStatus,
+  TrainingPaymentStatus,
+} from "@/data/trainings";
 
 const resourceKey = "trainings";
 
 interface CatalogListResponse {
   data: APIPublicTrainingCatalogItem[];
   links: unknown;
-  meta: { current_page: number; last_page: number; total: number; per_page: number; from: number | null; to: number | null };
+  meta: {
+    current_page: number;
+    last_page: number;
+    total: number;
+    per_page: number;
+    from: number | null;
+    to: number | null;
+  };
 }
 
 export interface TrainingsCatalogParams {
   page?: number;
   perPage?: number;
-  search?: string;
+  query?: string;
+  category?: string;
+  sortBy?: "default" | "alpha" | "price" | "duration" | "level" | "enrollment";
+  sortDir?: "asc" | "desc";
+  availableOnly?: boolean;
+}
+
+export interface StudentTrainingListParams {
+  query?: string;
+  status?: TrainingEnrollmentStatus;
+  paymentStatus?: TrainingPaymentStatus;
+  sortBy?: "default" | "alpha" | "enrolledAt" | "progress" | "status";
+  sortDir?: "asc" | "desc";
 }
 
 /* ---- Mes formations (inscriptions de l'étudiant connecté) ---- */
 
-async function fetchTrainings(): Promise<APIStudentTrainingEnrollment[]> {
-  const response = await studentFetch(`/api/student/trainings/catalogs/list`);
-  if (!response.ok) throw await parseApiError(response, "Erreur lors de la récupération de vos formations.");
+async function fetchTrainings(
+  params: StudentTrainingListParams = {},
+): Promise<APIStudentTrainingEnrollment[]> {
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(params)) {
+    if (value) query.set(key, String(value));
+  }
+  const queryString = query.toString();
+  const suffix = queryString ? `?${queryString}` : "";
+  const response = await studentFetch(`/api/student/trainings/catalogs/list${suffix}`);
+  if (!response.ok)
+    throw await parseApiError(response, "Erreur lors de la récupération de vos formations.");
   const json: { data: APIStudentTrainingEnrollment[] } = await response.json();
   return json.data;
 }
 
 export const fetchStudentTrainings = fetchTrainings;
 
-export function useStudentTrainingsList() {
+export function useStudentTrainingsList(params: StudentTrainingListParams = {}) {
   const query = useQuery({
-    queryKey: [resourceKey, "student-list"],
-    queryFn: fetchTrainings,
+    queryKey: [resourceKey, "student-list", params],
+    queryFn: () => fetchTrainings(params),
     staleTime: 1000 * 30,
   });
-  return { items: query.data ?? [], isLoading: query.isLoading, isError: query.isError, refetch: query.refetch };
+  return {
+    items: query.data ?? [],
+    isLoading: query.isLoading,
+    isError: query.isError,
+    refetch: query.refetch,
+  };
 }
 
 /* ---- Catalogue public (liste) ---- */
@@ -43,10 +83,15 @@ async function fetchCatalog(params: TrainingsCatalogParams = {}): Promise<Catalo
   const qp = new URLSearchParams();
   qp.append("page", String(params.page ?? 1));
   qp.append("perPage", String(params.perPage ?? 12));
-  if (params.search) qp.append("search", params.search);
+  if (params.query) qp.append("query", params.query);
+  if (params.category) qp.append("category", params.category);
+  if (params.sortBy) qp.append("sortBy", params.sortBy);
+  if (params.sortDir) qp.append("sortDir", params.sortDir);
+  if (params.availableOnly) qp.append("availableOnly", "1");
 
   const response = await studentFetch(`/api/public/trainings/catalogs/list?${qp.toString()}`);
-  if (!response.ok) throw await parseApiError(response, "Erreur lors de la récupération du catalogue.");
+  if (!response.ok)
+    throw await parseApiError(response, "Erreur lors de la récupération du catalogue.");
   return response.json();
 }
 
@@ -72,7 +117,8 @@ export function useTrainingsCatalog(params: TrainingsCatalogParams = {}) {
 async function fetchPublicDetail(id: string): Promise<APIPublicTrainingDetail | null> {
   const response = await studentFetch(`/api/public/trainings/catalogs/${id}`);
   if (response.status === 404) return null;
-  if (!response.ok) throw await parseApiError(response, "Erreur lors de la récupération de la formation.");
+  if (!response.ok)
+    throw await parseApiError(response, "Erreur lors de la récupération de la formation.");
   const json: { data: APIPublicTrainingDetail } = await response.json();
   return json.data;
 }
@@ -85,7 +131,12 @@ export function usePublicTrainingDetail(id: string | undefined) {
     queryFn: () => fetchPublicDetail(id as string),
     enabled: !!id,
   });
-  return { item: query.data ?? null, isLoading: query.isLoading, isError: query.isError, refetch: query.refetch };
+  return {
+    item: query.data ?? null,
+    isLoading: query.isLoading,
+    isError: query.isError,
+    refetch: query.refetch,
+  };
 }
 
 /* ---- Détail privé - route /trainings/$id, uniquement pour une formation où l'étudiant est inscrit ---- */
@@ -94,7 +145,8 @@ async function fetchTrainingById(id: string): Promise<APIStudentTrainingDetailRe
   const response = await studentFetch(`/api/student/trainings/catalogs/${id}`);
 
   if (response.status === 404 || response.status === 403) return null;
-  if (!response.ok) throw await parseApiError(response, "Erreur lors de la récupération de la formation.");
+  if (!response.ok)
+    throw await parseApiError(response, "Erreur lors de la récupération de la formation.");
   return response.json();
 }
 
@@ -106,14 +158,22 @@ export function useStudentTrainingDetail(id: string | undefined) {
     queryFn: () => fetchTrainingById(id as string),
     enabled: !!id,
   });
-  return { item: query.data ?? null, isLoading: query.isLoading, isError: query.isError, refetch: query.refetch };
+  return {
+    item: query.data ?? null,
+    isLoading: query.isLoading,
+    isError: query.isError,
+    refetch: query.refetch,
+  };
 }
 
 /* ---- Souscription ---- */
 
 async function subscribeTraining(id: string): Promise<void> {
-  const response = await studentFetch(`/api/student/trainings/catalogs/${id}/subscribe`, { method: "POST" });
-  if (!response.ok) throw await parseApiError(response, "Erreur lors de la souscription à la formation.");
+  const response = await studentFetch(`/api/student/trainings/catalogs/${id}/subscribe`, {
+    method: "POST",
+  });
+  if (!response.ok)
+    throw await parseApiError(response, "Erreur lors de la souscription à la formation.");
 }
 
 export const subscribeToTraining = subscribeTraining;

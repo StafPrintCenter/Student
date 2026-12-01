@@ -1,7 +1,7 @@
-import { Search } from "lucide-react";
-import { Input } from "@/components/ui/input";
+import { useEffect, useState } from "react";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
+import { ListSearchBar } from "@/components/site";
 import { sessionModalityLabels, type SessionModality } from "@/data/sessions";
 
 export interface SessionsFilters {
@@ -14,26 +14,33 @@ export interface SessionsFilters {
 interface SessionsFiltersBarProps {
   filters: SessionsFilters;
   onChange: (next: SessionsFilters) => void;
+  onSearch: (query: string) => void;
   trainings: { id: string; title: string }[];
 }
 
 const selectClass = "rounded-md border border-input bg-background px-3 py-2 text-sm";
 
-export function SessionsFiltersBar({ filters, onChange, trainings }: SessionsFiltersBarProps) {
+export function SessionsFiltersBar({
+  filters,
+  onChange,
+  onSearch,
+  trainings,
+}: SessionsFiltersBarProps) {
+  const [queryInput, setQueryInput] = useState(filters.query);
+  useEffect(() => setQueryInput(filters.query), [filters.query]);
+
   const set = <K extends keyof SessionsFilters>(key: K, value: SessionsFilters[K]) =>
     onChange({ ...filters, [key]: value });
 
   return (
     <div className="flex flex-wrap items-center gap-3">
-      <div className="relative w-full sm:max-w-xs">
-        <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-        <Input
-          className="pl-9"
-          placeholder="Rechercher une session…"
-          value={filters.query}
-          onChange={(e) => set("query", e.target.value)}
-        />
-      </div>
+      <ListSearchBar
+        value={queryInput}
+        placeholder="Rechercher une session…"
+        onChange={setQueryInput}
+        onSearch={() => onSearch(queryInput.trim())}
+        className="w-full sm:max-w-md"
+      />
 
       <select
         className={selectClass}
