@@ -65,7 +65,7 @@ export function SpaceSidebarNav({
                     )}
                     {item.to === "/community/posts" && communityActivityCount > 0 && (
                       <SidebarMenuBadge className="bg-destructive text-white">
-                        {communityActivityCount > 99 ? "99+" : communityActivityCount}
+                        {communityActivityCount > 10 ? "10+" : communityActivityCount}
                       </SidebarMenuBadge>
                     )}
                   </SidebarMenuItem>
