@@ -1,6 +1,19 @@
 import { Link } from "@tanstack/react-router";
-import { SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarMenuBadge } from "@/components/ui/sidebar";
-import { useUnreadCommunityCount, useUnreadCount } from "@/stores/useNotificationsStore";
+import {
+  SidebarContent,
+  SidebarGroup,
+  SidebarGroupContent,
+  SidebarGroupLabel,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarMenuBadge,
+} from "@/components/ui/sidebar";
+import {
+  useMarkCommunityActivityVisited,
+  useUnreadCommunityActivityCount,
+  useUnreadCount,
+} from "@/stores/useNotificationsStore";
 import { NAV_GROUPS, navItemClass, NavItem } from "./config";
 
 export function SpaceSidebarNav({
@@ -11,7 +24,8 @@ export function SpaceSidebarNav({
   onNavClick: () => void;
 }) {
   const { count: unreadCount } = useUnreadCount();
-  const { count: unreadCommunityCount } = useUnreadCommunityCount();
+  const { count: communityActivityCount } = useUnreadCommunityActivityCount();
+  useMarkCommunityActivityVisited(pathname);
 
   const isLinkActive = (n: NavItem) =>
     n.exact
@@ -33,7 +47,12 @@ export function SpaceSidebarNav({
                 const active = isLinkActive(item);
                 return (
                   <SidebarMenuItem key={item.to}>
-                    <SidebarMenuButton asChild isActive={active} tooltip={item.label} className={navItemClass}>
+                    <SidebarMenuButton
+                      asChild
+                      isActive={active}
+                      tooltip={item.label}
+                      className={navItemClass}
+                    >
                       <Link to={item.to as "/dashboard"} onClick={onNavClick}>
                         <item.icon className="size-4 shrink-0" />
                         <span>{item.label}</span>
@@ -44,9 +63,9 @@ export function SpaceSidebarNav({
                         {unreadCount > 99 ? "99+" : unreadCount}
                       </SidebarMenuBadge>
                     )}
-                    {item.to === "/community/posts" && unreadCommunityCount > 0 && (
+                    {item.to === "/community/posts" && communityActivityCount > 0 && (
                       <SidebarMenuBadge className="bg-destructive text-white">
-                        {unreadCommunityCount > 99 ? "99+" : unreadCommunityCount}
+                        {communityActivityCount > 99 ? "99+" : communityActivityCount}
                       </SidebarMenuBadge>
                     )}
                   </SidebarMenuItem>
