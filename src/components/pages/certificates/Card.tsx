@@ -86,6 +86,9 @@ export function CertificateCard({ enrollment, data, onView, onVerify }: Certific
             <Button size="sm" variant="outline" className={cn(!canView && "flex-1")} onClick={onVerify}>
               <ShieldCheck className="mr-1.5 h-3.5 w-3.5" /> Vérifier
             </Button>
+            <Button size="sm" variant="outline" onClick={() => setIsShareDialogOpen(true)}>
+              <Share2 className="mr-1.5 h-3.5 w-3.5" /> Partager
+            </Button>
           </div>
         )}
       </CardContent>
