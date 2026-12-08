@@ -22,6 +22,7 @@ export function CertificateCard({ enrollment, data, onView, onVerify }: Certific
   const { certificateStatus, certificate } = data;
   const config = certificateEligibilityStatusMap[certificateStatus];
   const canView = !!certificate && (certificateStatus === "issued" || certificateStatus === "downloaded");
+  const [isShareDialogOpen, setIsShareDialogOpen] = useState(false);
 
   return (
     <Card
