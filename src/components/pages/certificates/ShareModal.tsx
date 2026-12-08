@@ -62,6 +62,15 @@ export function ShareCertificateDialog({
     },
   ];
 
+  const openShareOption = (href: string) => {
+    if (href.startsWith("mailto:")) {
+      window.location.assign(href);
+      return;
+    }
+
+    window.open(href, "_blank", "noopener,noreferrer");
+  };
+
   const shareWithBrowser = async () => {
     if (navigator.share) {
       try {
@@ -100,11 +109,9 @@ export function ShareCertificateDialog({
 
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {shareOptions.map(({ label, icon: Icon, href }) => (
-            <Button key={label} variant="outline" size="sm" asChild>
-              <a href={href} target={label === "E-mail" ? undefined : "_blank"} rel="noopener noreferrer">
-                <Icon className="h-4 w-4" />
-                {label}
-              </a>
+            <Button key={label} variant="outline" size="sm" onClick={() => openShareOption(href)}>
+              <Icon className="h-4 w-4" />
+              {label}
             </Button>
           ))}
           <Button variant="outline" size="sm" onClick={shareWithBrowser}>
@@ -113,12 +120,10 @@ export function ShareCertificateDialog({
           </Button>
         </div>
 
-        <Button asChild>
-          <a href={linkedInUrl.toString()} target="_blank" rel="noopener noreferrer">
-            <LinkedinIcon className="h-4 w-4" />
-            Ajouter sur LinkedIn
-            <ExternalLink className="h-3.5 w-3.5" />
-          </a>
+        <Button onClick={() => openShareOption(linkedInUrl.toString())}>
+          <LinkedinIcon className="h-4 w-4" />
+          Ajouter sur LinkedIn
+          <ExternalLink className="h-3.5 w-3.5" />
         </Button>
       </DialogContent>
     </Dialog>
