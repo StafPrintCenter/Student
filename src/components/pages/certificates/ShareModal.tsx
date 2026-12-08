@@ -25,6 +25,7 @@ export function ShareCertificateDialog({
   const linkedInUrl = new URL("https://www.linkedin.com/profile/add");
   linkedInUrl.searchParams.set("startTask", "CERTIFICATION_NAME");
   linkedInUrl.searchParams.set("name", trainingTitle);
+  linkedInUrl.searchParams.set("organizationName", "StafPrint Center");
   linkedInUrl.searchParams.set("certId", certificateNumber);
   linkedInUrl.searchParams.set("certUrl", verificationUrl);
 
