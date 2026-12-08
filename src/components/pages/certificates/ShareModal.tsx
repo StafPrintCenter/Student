@@ -1,8 +1,9 @@
 import { ExternalLink, Mail, Share2 } from "lucide-react";
-import { FacebookIcon, InstagramIcon, LinkedinIcon, WhatsAppIcon, XIcon, TiktokIcon } from "@/components/site/icons";
+import { FacebookIcon, LinkedinIcon, WhatsAppIcon, XIcon } from "@/components/site/icons";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { SITE_LINK } from "@/data/site";
 
 interface ShareCertificateDialogProps {
   certificateNumber: string;
