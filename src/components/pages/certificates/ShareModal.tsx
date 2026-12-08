@@ -18,7 +18,7 @@ export function ShareCertificateDialog({
   trainingTitle,
   onClose,
 }: ShareCertificateDialogProps) {
-  const verificationUrl = `https://stafprint.com/verify-certificate/${encodeURIComponent(certificateNumber)}`;
+  const verificationUrl = `${SITE_LINK.landingUrl}/verify-certificate/${encodeURIComponent(certificateNumber)}`;
   const shareText = `Je partage mon certificat de formation « ${trainingTitle} ». Vérifiez-le ici : ${verificationUrl}`;
   const shareUrl = encodeURIComponent(verificationUrl);
   const encodedText = encodeURIComponent(shareText);
