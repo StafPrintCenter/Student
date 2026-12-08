@@ -92,6 +92,14 @@ export function CertificateCard({ enrollment, data, onView, onVerify }: Certific
           </div>
         )}
       </CardContent>
+      {certificate && isShareDialogOpen && (
+        <ShareCertificateDialog
+          certificateNumber={certificate.number}
+          issuedAt={certificate.issuedAt}
+          trainingTitle={enrollment.trainingTitle}
+          onClose={() => setIsShareDialogOpen(false)}
+        />
+      )}
     </Card>
   );
 }
