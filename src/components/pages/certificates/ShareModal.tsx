@@ -1,13 +1,8 @@
-import { ExternalLink, Facebook, Linkedin, Mail, MessageCircle, Share2, Twitter } from "lucide-react";
+import { ExternalLink, Mail, Share2 } from "lucide-react";
+import { FacebookIcon, InstagramIcon, LinkedinIcon, WhatsAppIcon, XIcon, TiktokIcon } from "@/components/site/icons";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 interface ShareCertificateDialogProps {
   certificateNumber: string;
@@ -41,12 +36,12 @@ export function ShareCertificateDialog({
   const shareOptions = [
     {
       label: "Facebook",
-      icon: Facebook,
+      icon: FacebookIcon,
       href: `https://www.facebook.com/sharer/sharer.php?u=${shareUrl}`,
     },
     {
       label: "LinkedIn",
-      icon: Linkedin,
+      icon: LinkedinIcon,
       href: `https://www.linkedin.com/sharing/share-offsite/?url=${shareUrl}`,
     },
     {
@@ -56,12 +51,12 @@ export function ShareCertificateDialog({
     },
     {
       label: "WhatsApp",
-      icon: MessageCircle,
+      icon: WhatsAppIcon,
       href: `https://wa.me/?text=${encodedText}`,
     },
     {
       label: "Twitter",
-      icon: Twitter,
+      icon: XIcon,
       href: `https://twitter.com/intent/tweet?text=${encodeURIComponent(`Je partage mon certificat de formation « ${trainingTitle} ».`)}&url=${shareUrl}`,
     },
   ];
@@ -119,7 +114,7 @@ export function ShareCertificateDialog({
 
         <Button asChild>
           <a href={linkedInUrl.toString()} target="_blank" rel="noopener noreferrer">
-            <Linkedin className="h-4 w-4" />
+            <LinkedinIcon className="h-4 w-4" />
             Ajouter sur LinkedIn
             <ExternalLink className="h-3.5 w-3.5" />
           </a>
