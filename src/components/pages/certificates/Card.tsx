@@ -9,6 +9,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { certificateEligibilityStatusMap, type APIEnrollmentCertificateResponse } from "@/data/certificates";
 import type { APIStudentTrainingEnrollment } from "@/data/trainings";
+import { ShareCertificateDialog } from "./ShareModal";
 
 interface CertificateCardProps {
   enrollment: APIStudentTrainingEnrollment;
