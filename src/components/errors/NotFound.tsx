@@ -1,14 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import {
-  BookOpen,
-  ArrowLeft,
-  RotateCcw,
-  LayoutDashboard,
-  Bookmark,
-  FileX,
-  Highlighter,
-  CheckCircle2,
-} from "lucide-react";
+import { BookOpen, ArrowLeft, RotateCcw, LayoutDashboard, Bookmark, FileX, Highlighter, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function NotFoundComponent() {
