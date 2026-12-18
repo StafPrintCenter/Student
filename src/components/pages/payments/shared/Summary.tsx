@@ -6,7 +6,9 @@ import type { APITrainingPaymentsSummary } from "@/data/payments";
 
 export function PaymentsSummary({ summary }: { summary: APITrainingPaymentsSummary }) {
   const paidPercent =
-    summary.totalAmount > 0 ? Math.min(100, Math.round((summary.amountPaid / summary.totalAmount) * 100)) : 0;
+    summary.totalAmount > 0
+      ? Math.min(100, Math.round((summary.amountPaid / summary.totalAmount) * 100))
+      : 0;
   const missingForAccess = Math.max(0, summary.accessMinAmount - summary.amountPaid);
 
   return (
@@ -31,12 +33,24 @@ export function PaymentsSummary({ summary }: { summary: APITrainingPaymentsSumma
       </div>
 
       <p className="text-xs text-muted-foreground">
-        Seuil pour débloquer le contenu : <strong className="text-foreground">{formatFCFA(summary.accessMinAmount)}</strong>
+        Seuil pour débloquer le contenu :{" "}
+        <strong className="text-foreground">{formatFCFA(summary.accessMinAmount)}</strong>
         {summary.accessUnlocked
           ? " - atteint."
           : missingForAccess > 0
             ? ` - il vous manque ${formatFCFA(missingForAccess)}.`
             : "."}
+      </p>
+      <p className="text-xs text-muted-foreground">
+        Plafond de contenu lié au paiement :{" "}
+        <strong className="text-foreground">{summary.paidProgressLimit}%</strong>
+        {summary.nextPaymentAmount > 0 && (
+          <>
+            {" "}
+            · Prochain palier :{" "}
+            <strong className="text-foreground">{formatFCFA(summary.nextPaymentAmount)}</strong>
+          </>
+        )}
       </p>
     </div>
   );

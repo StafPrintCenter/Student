@@ -6,7 +6,11 @@ import { PaymentsDialog } from "@/components/pages/payments/shared/Dialog";
 import { StatusBadge } from "@/components/shared";
 import { cn } from "@/lib/utils";
 import { formatFCFA } from "@/lib/format";
-import { trainingPaymentStatusMap, type APIStudentTrainingDetail, type APIStudentTrainingEnrollmentInfo } from "@/data/trainings";
+import {
+  trainingPaymentStatusMap,
+  type APIStudentTrainingDetail,
+  type APIStudentTrainingEnrollmentInfo,
+} from "@/data/trainings";
 
 interface FinancialStatusCardProps {
   training: APIStudentTrainingDetail;
@@ -15,7 +19,12 @@ interface FinancialStatusCardProps {
   accessMinRatioPercent: number;
 }
 
-export function FinancialStatusCard({ training, trainingId, enrollment, accessMinRatioPercent }: FinancialStatusCardProps) {
+export function FinancialStatusCard({
+  training,
+  trainingId,
+  enrollment,
+  accessMinRatioPercent,
+}: FinancialStatusCardProps) {
   const [paymentsOpen, setPaymentsOpen] = useState(false);
 
   return (
@@ -25,7 +34,9 @@ export function FinancialStatusCard({ training, trainingId, enrollment, accessMi
           <CardTitle className="flex items-center gap-2 text-base">
             <CreditCard className="h-4 w-4 text-primary" /> Statut Financier
           </CardTitle>
-          <CardDescription className="text-xs">Détails du règlement et conditions d'accès</CardDescription>
+          <CardDescription className="text-xs">
+            Détails du règlement et conditions d'accès
+          </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4 text-sm">
           <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
@@ -53,26 +64,39 @@ export function FinancialStatusCard({ training, trainingId, enrollment, accessMi
           </div>
 
           <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-            <span className="text-muted-foreground">Accès aux cours</span>
-            <span className={cn("font-medium", enrollment.accessUnlocked ? "text-success" : "text-warning")}>
-              {enrollment.accessUnlocked ? "Débloqué" : "Verrouillé"}
+            <span className="text-muted-foreground">Plafond d'accès lié au paiement</span>
+            <span
+              className={cn(
+                "font-medium",
+                enrollment.accessUnlocked ? "text-success" : "text-warning",
+              )}
+            >
+              {enrollment.paidProgressLimit}% du contenu
             </span>
           </div>
 
-          <Button variant="outline" size="sm" className="w-full" onClick={() => setPaymentsOpen(true)}>
+          {enrollment.nextPaymentAmount > 0 && (
+            <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+              <span className="text-muted-foreground">Prochain palier de contenu</span>
+              <span className="font-medium">{formatFCFA(enrollment.nextPaymentAmount)}</span>
+            </div>
+          )}
+
+          <Button
+            variant="outline"
+            size="sm"
+            className="w-full"
+            onClick={() => setPaymentsOpen(true)}
+          >
             <Receipt className="mr-1.5 h-3.5 w-3.5" /> Détail des paiements
           </Button>
         </CardContent>
       </Card>
 
       {/* Monté à l'ouverture seulement : les paiements ne sont chargés qu'à ce moment-là */}
-      {
-        paymentsOpen &&
-        <PaymentsDialog
-          trainingId={trainingId}
-          onClose={() => setPaymentsOpen(false)}
-        />
-      }
+      {paymentsOpen && (
+        <PaymentsDialog trainingId={trainingId} onClose={() => setPaymentsOpen(false)} />
+      )}
     </>
   );
 }

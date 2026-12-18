@@ -3,7 +3,17 @@ import { ArrowLeft, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { EmptyState } from "@/components/shared";
-import { CertificateAvailableBanner, EnrollmentStatusCard, FinancialStatusCard, InstructorsCard, LockedAccessAlert, TrainingMineHero, TrainingMineObjectivesCard, TrainingMineProgramCard, TrainingSessionsCard } from "@/components/pages/trainings/detail/mine";
+import {
+  CertificateAvailableBanner,
+  EnrollmentStatusCard,
+  FinancialStatusCard,
+  InstructorsCard,
+  LockedAccessAlert,
+  TrainingMineHero,
+  TrainingMineObjectivesCard,
+  TrainingMineProgramCard,
+  TrainingSessionsCard,
+} from "@/components/pages/trainings/detail/mine";
 import { useStudentTrainingDetail } from "@/stores/useTrainingsStore";
 import { SITE } from "@/data/site";
 import { useDynamicPageMetadata } from "@/hooks/useDynamicPageMetadata";
@@ -12,7 +22,10 @@ export const Route = createFileRoute("/_student/trainings/$id/mine")({
   head: () => ({
     meta: [
       { title: `${SITE.tool} - Détail de ma formation | ${SITE.name}` },
-      { name: "description", content: `Retrouvez le programme, vos sessions, votre progression et les informations de paiement de votre formation chez ${SITE.name}.` },
+      {
+        name: "description",
+        content: `Retrouvez le programme, vos sessions, votre progression et les informations de paiement de votre formation chez ${SITE.name}.`,
+      },
     ],
   }),
   component: TrainingDetail,
@@ -60,20 +73,25 @@ function TrainingDetail() {
   return (
     <div className="space-y-6">
       <BackButton />
-      <TrainingMineHero
-        training={training}
-        enrollment={enrollment}
-        contentLocked={contentLocked}
-      />
+      <TrainingMineHero training={training} enrollment={enrollment} contentLocked={contentLocked} />
 
       <div className="grid w-full min-w-0 grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="min-w-0 space-y-6 lg:col-span-2">
           {/* Formation terminée : annonce du certificat */}
-          {enrollment.progress >= 100 && <CertificateAvailableBanner enrollmentId={enrollment.id} />}
-          {contentLocked && <LockedAccessAlert minRatioPercent={accessMinRatioPercent} />}
+          {enrollment.progress >= 100 && (
+            <CertificateAvailableBanner enrollmentId={enrollment.id} />
+          )}
+          {enrollment.paidProgressLimit < 100 && (
+            <LockedAccessAlert
+              minRatioPercent={accessMinRatioPercent}
+              paidProgressLimit={enrollment.paidProgressLimit}
+              nextPaymentAmount={enrollment.nextPaymentAmount}
+              accessUnlocked={enrollment.accessUnlocked}
+            />
+          )}
           <TrainingSessionsCard trainingId={training.id} />
           <TrainingMineObjectivesCard objectives={training.objectives} />
-          <TrainingMineProgramCard modules={modules} contentLocked={contentLocked} />
+          <TrainingMineProgramCard modules={modules} />
         </div>
 
         <div className="min-w-0 space-y-6">

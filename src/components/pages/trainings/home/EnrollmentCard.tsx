@@ -8,18 +8,24 @@ import { Progress } from "@/components/ui/progress";
 import { AccessBadge, StatusBadge } from "@/components/shared";
 import { InstructorsLink } from "@/components/pages/trainings/home";
 import { formatFCFA } from "@/lib/format";
-import { trainingEnrollmentStatusMap, trainingPaymentStatusMap, type APIStudentTrainingEnrollment } from "@/data/trainings";
+import {
+  trainingEnrollmentStatusMap,
+  trainingPaymentStatusMap,
+  type APIStudentTrainingEnrollment,
+} from "@/data/trainings";
 
 export function EnrollmentCard({ enrollment: e }: { enrollment: APIStudentTrainingEnrollment }) {
   return (
-    <Card className="overflow-hidden border-3" style={{ borderTopColor: e.coverColor || "var(--border)" }}>
+    <Card
+      className="overflow-hidden border-3"
+      style={{ borderTopColor: e.coverColor || "var(--border)" }}
+    >
       <CardContent className="space-y-4 p-5">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <p className="text-xs text-muted-foreground">
               {e.theme} · {e.level}
             </p>
-
 
             <Link
               to="/trainings/$id/mine"
@@ -71,6 +77,17 @@ export function EnrollmentCard({ enrollment: e }: { enrollment: APIStudentTraini
             </Link>
           </Button>
         </div>
+        <p className="text-xs text-muted-foreground">
+          Plafond de contenu lié au paiement :{" "}
+          <strong className="text-foreground">{e.paidProgressLimit}%</strong>
+          {e.nextPaymentAmount > 0 && (
+            <>
+              {" "}
+              · Prochain palier :{" "}
+              <strong className="text-foreground">{formatFCFA(e.nextPaymentAmount)}</strong>
+            </>
+          )}
+        </p>
       </CardContent>
     </Card>
   );

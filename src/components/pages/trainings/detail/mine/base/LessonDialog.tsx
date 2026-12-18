@@ -83,7 +83,8 @@ export function LessonDialog({ lesson, onClose }: LessonDialogProps) {
 
         <LessonNavigation
           previous={detail?.previousLesson ?? null}
-          next={detail?.nextLesson ?? null}
+          next={detail?.progress.isCompleted ? detail.nextLesson : null}
+          nextLocked={!!detail?.nextLesson && !detail.progress.isCompleted}
           onNavigate={setCurrent}
           onClose={onClose}
         />

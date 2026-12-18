@@ -19,11 +19,15 @@ export function PaymentTrainingCard({ item }: { item: APITrainingPaymentItem }) 
 
   const missingForAccess = Math.max(0, item.accessMinAmount - item.totalPaid);
   // Position du seuil d'accès sur la barre de règlement
-  const thresholdPercent = item.totalDue > 0 ? Math.min(100, (item.accessMinAmount / item.totalDue) * 100) : 0;
+  const thresholdPercent =
+    item.totalDue > 0 ? Math.min(100, (item.accessMinAmount / item.totalDue) * 100) : 0;
 
   return (
     <>
-      <Card className="overflow-hidden border-3" style={{ borderTopColor: item.coverColor || "var(--border)" }}>
+      <Card
+        className="overflow-hidden border-3"
+        style={{ borderTopColor: item.coverColor || "var(--border)" }}
+      >
         <CardContent className="space-y-4 p-5">
           <div className="flex items-start justify-between gap-2">
             <Link
@@ -59,12 +63,24 @@ export function PaymentTrainingCard({ item }: { item: APITrainingPaymentItem }) 
               )}
             </div>
             <p className="text-xs text-muted-foreground">
-              Seuil d'accès : <strong className="text-foreground">{formatFCFA(item.accessMinAmount)}</strong>
+              Seuil d'accès :{" "}
+              <strong className="text-foreground">{formatFCFA(item.accessMinAmount)}</strong>
               {item.accessUnlocked
                 ? " - atteint."
                 : missingForAccess > 0
                   ? ` - il manque ${formatFCFA(missingForAccess)}.`
                   : "."}
+            </p>
+            <p className="text-xs text-muted-foreground">
+              Plafond de contenu lié au paiement :{" "}
+              <strong className="text-foreground">{item.paidProgressLimit}%</strong>
+              {item.nextPaymentAmount > 0 && (
+                <>
+                  {" "}
+                  · Prochain palier :{" "}
+                  <strong className="text-foreground">{formatFCFA(item.nextPaymentAmount)}</strong>
+                </>
+              )}
             </p>
           </div>
 
@@ -88,13 +104,16 @@ export function PaymentTrainingCard({ item }: { item: APITrainingPaymentItem }) 
 
           {item.lastPaymentAt && (
             <p className={cn("text-xs text-muted-foreground")}>
-              Dernier paiement le {format(new Date(item.lastPaymentAt), "d MMM yyyy 'à' HH:mm", { locale: fr })}
+              Dernier paiement le{" "}
+              {format(new Date(item.lastPaymentAt), "d MMM yyyy 'à' HH:mm", { locale: fr })}
             </p>
           )}
         </CardContent>
       </Card>
 
-      {detailOpen && <PaymentsDialog trainingId={item.trainingId} onClose={() => setDetailOpen(false)} />}
+      {detailOpen && (
+        <PaymentsDialog trainingId={item.trainingId} onClose={() => setDetailOpen(false)} />
+      )}
     </>
   );
 }

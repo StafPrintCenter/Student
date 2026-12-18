@@ -25,7 +25,10 @@ export function LessonRow({ lesson, locked, onOpen }: LessonRowProps) {
         className="-mx-2 flex w-full items-start justify-between gap-3 rounded-md px-2 py-2.5 text-left text-sm transition-colors hover:bg-muted/40 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
       >
         <div className="flex min-w-0 flex-1 items-start gap-3">
-          <span className="mt-0.5" title={locked ? "Verrouillée" : lessonProgressStatusMap[status].label}>
+          <span
+            className="mt-0.5"
+            title={locked ? "Verrouillée" : lessonProgressStatusMap[status].label}
+          >
             <RowIcon locked={locked} status={status} kind={lesson.kind} />
           </span>
           <div className="min-w-0 space-y-1">
@@ -35,13 +38,29 @@ export function LessonRow({ lesson, locked, onOpen }: LessonRowProps) {
                 {lessonKindLabels[lesson.kind] ?? lesson.kind}
               </Badge>
               {lesson.isMandatory && (
-                <Badge variant="outline" className="border-warning/40 bg-warning/10 text-[10px] text-warning-foreground">
+                <Badge
+                  variant="outline"
+                  className="border-warning/40 bg-warning/10 text-[10px] text-warning-foreground"
+                >
                   Obligatoire
                 </Badge>
               )}
-              {lesson.submission && <StatusBadge status={lesson.submission.status} map={submissionStatusMap} />}
+              {locked && (
+                <Badge
+                  variant="outline"
+                  className="gap-1 border-muted-foreground/30 text-[10px] text-muted-foreground"
+                >
+                  <Lock className="h-3 w-3" /> Verrouillée
+                </Badge>
+              )}
+              {lesson.submission && (
+                <StatusBadge status={lesson.submission.status} map={submissionStatusMap} />
+              )}
               {bestScore != null && (
-                <Badge variant="outline" className="border-info/40 bg-info/15 text-[10px] text-info">
+                <Badge
+                  variant="outline"
+                  className="border-info/40 bg-info/15 text-[10px] text-info"
+                >
                   Score {bestScore}%
                 </Badge>
               )}

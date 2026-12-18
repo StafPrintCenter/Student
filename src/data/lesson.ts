@@ -4,8 +4,14 @@ import type { LessonKind } from "@/data/trainings";
 
 export type LessonProgressStatus = "not_started" | "in_progress" | "completed";
 
-export const lessonProgressStatusMap: Record<LessonProgressStatus, { label: string; className: string }> = {
-  not_started: { label: "Non commencée", className: "bg-muted text-muted-foreground border-border" },
+export const lessonProgressStatusMap: Record<
+  LessonProgressStatus,
+  { label: string; className: string }
+> = {
+  not_started: {
+    label: "Non commencée",
+    className: "bg-muted text-muted-foreground border-border",
+  },
   in_progress: { label: "En cours", className: "bg-info/15 text-info border-info/40" },
   completed: { label: "Terminée", className: "bg-success/15 text-success border-success/40" },
 };
@@ -16,8 +22,7 @@ export const lessonProgressStatusMap: Record<LessonProgressStatus, { label: stri
  * - "reading" : completed optionnel (true par défaut côté backend)
  */
 export type LessonProgressPayload =
-  | { watched_seconds: number; completed?: never }
-  | { completed?: boolean; watched_seconds?: never };
+  { watched_seconds: number; completed?: never } | { completed?: boolean; watched_seconds?: never };
 
 /** Réponse de POST /api/student/lessons/{lessonId}/progress */
 export type APILessonProgressResult = {
@@ -48,9 +53,15 @@ export type SubmissionStatus = "submitted" | "under_review" | "validated" | "rej
 
 export const submissionStatusMap: Record<SubmissionStatus, { label: string; className: string }> = {
   submitted: { label: "Soumis", className: "bg-info/15 text-info border-info/40" },
-  under_review: { label: "En correction", className: "bg-warning/15 text-warning-foreground border-warning/40" },
+  under_review: {
+    label: "En correction",
+    className: "bg-warning/15 text-warning-foreground border-warning/40",
+  },
   validated: { label: "Validé", className: "bg-success/15 text-success border-success/40" },
-  rejected: { label: "À reprendre", className: "bg-destructive/10 text-destructive border-destructive/40" },
+  rejected: {
+    label: "À reprendre",
+    className: "bg-destructive/10 text-destructive border-destructive/40",
+  },
 };
 
 /** Payload de POST /api/student/lessons/{lessonId}/submissions/create (au moins un des deux champs) */
@@ -112,6 +123,8 @@ export type APILessonDetail = {
   trainingId: string;
   enrollmentId: string;
   contentLocked: boolean;
+  paidProgressLimit: number;
+  nextPaymentAmount: number;
   /** true pour les leçons vidéo / lecture dont la progression peut être enregistrée */
   canMarkProgress: boolean;
   /** true quand un nouveau dépôt est possible */

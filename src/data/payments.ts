@@ -31,6 +31,8 @@ export type APITrainingPaymentsSummary = {
   accessUnlocked: boolean;
   /** Montant minimum à régler pour débloquer le contenu */
   accessMinAmount: number;
+  paidProgressLimit: number;
+  nextPaymentAmount: number;
   paymentsCount: number;
   payments: APITrainingPayment[];
 };
@@ -59,6 +61,8 @@ export type APITrainingPaymentItem = {
   accessUnlocked: boolean;
   /** Montant minimum à régler pour débloquer le contenu */
   accessMinAmount: number;
+  paidProgressLimit: number;
+  nextPaymentAmount: number;
   paymentsCount: number;
   lastPaymentAt: string | null;
   enrollmentStatus: TrainingEnrollmentStatus;

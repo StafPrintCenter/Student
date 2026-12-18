@@ -7,11 +7,10 @@ import type { APIStudentTrainingLesson, APIStudentTrainingModule } from "@/data/
 
 interface ModuleItemProps {
   module: APIStudentTrainingModule;
-  contentLocked: boolean;
   onOpenLesson: (lesson: APIStudentTrainingLesson) => void;
 }
 
-export function ModuleItem({ module: m, contentLocked, onOpenLesson }: ModuleItemProps) {
+export function ModuleItem({ module: m, onOpenLesson }: ModuleItemProps) {
   const hasLessons = m.lessonsCount > 0;
   const percent = hasLessons ? Math.round((m.completedLessonsCount / m.lessonsCount) * 100) : 0;
 
@@ -25,7 +24,10 @@ export function ModuleItem({ module: m, contentLocked, onOpenLesson }: ModuleIte
               {m.completedLessonsCount}/{m.lessonsCount} leçons
             </span>
             {m.isCompleted && hasLessons && (
-              <Badge variant="outline" className="gap-1 border-success/40 bg-success/15 text-[10px] text-success">
+              <Badge
+                variant="outline"
+                className="gap-1 border-success/40 bg-success/15 text-[10px] text-success"
+              >
                 <CheckCircle2 className="h-3 w-3" /> Terminé
               </Badge>
             )}
@@ -33,17 +35,26 @@ export function ModuleItem({ module: m, contentLocked, onOpenLesson }: ModuleIte
         </div>
       </AccordionTrigger>
       <AccordionContent>
-        {m.description && <p className="mb-3 text-xs italic text-muted-foreground">{m.description}</p>}
+        {m.description && (
+          <p className="mb-3 text-xs italic text-muted-foreground">{m.description}</p>
+        )}
         {hasLessons && <Progress value={percent} className="mb-3 h-1.5" />}
 
         {m.lessons.length > 0 ? (
           <ul className="divide-y">
             {m.lessons.map((l) => (
-              <LessonRow key={l.id} lesson={l} locked={contentLocked} onOpen={() => onOpenLesson(l)} />
+              <LessonRow
+                key={l.id}
+                lesson={l}
+                locked={!l.isAccessible}
+                onOpen={() => onOpenLesson(l)}
+              />
             ))}
           </ul>
         ) : (
-          <p className="py-2 text-xs italic text-muted-foreground">Aucune leçon dans ce module pour le moment.</p>
+          <p className="py-2 text-xs italic text-muted-foreground">
+            Aucune leçon dans ce module pour le moment.
+          </p>
         )}
       </AccordionContent>
     </AccordionItem>

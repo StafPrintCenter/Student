@@ -103,6 +103,8 @@ export type APIStudentTrainingEnrollment = {
   progress: number;
   paymentStatus: TrainingPaymentStatus;
   accessUnlocked: boolean;
+  paidProgressLimit: number;
+  nextPaymentAmount: number;
   enrolledAt: string;
   instructors: APITrainingInstructor[];
 };
@@ -167,6 +169,7 @@ export type APIStudentTrainingLesson = {
   durationMinutes: number | null;
   sortOrder: number;
   isMandatory: boolean;
+  isAccessible: boolean;
   brief: string | null;
   content: string | null;
   videoUrl: string | null;
@@ -220,6 +223,8 @@ export type APIStudentTrainingEnrollmentInfo = {
   paymentStatus: TrainingPaymentStatus;
   amountPaid: number;
   accessUnlocked: boolean;
+  paidProgressLimit: number;
+  nextPaymentAmount: number;
   enrolledAt: string;
 };
 

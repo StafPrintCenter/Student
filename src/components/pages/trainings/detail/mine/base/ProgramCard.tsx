@@ -9,10 +9,9 @@ import type { APIStudentTrainingLesson, APIStudentTrainingModule } from "@/data/
 
 interface TrainingProgramCardProps {
   modules: APIStudentTrainingModule[];
-  contentLocked: boolean;
 }
 
-export function TrainingMineProgramCard({ modules, contentLocked }: TrainingProgramCardProps) {
+export function TrainingMineProgramCard({ modules }: TrainingProgramCardProps) {
   const [activeLesson, setActiveLesson] = useState<APIStudentTrainingLesson | null>(null);
 
   const totalLessons = modules.reduce((sum, m) => sum + m.lessonsCount, 0);
@@ -39,8 +38,7 @@ export function TrainingMineProgramCard({ modules, contentLocked }: TrainingProg
               <ModuleItem
                 key={m.id}
                 module={m}
-                contentLocked={contentLocked}
-                onOpenLesson={(lesson) => !contentLocked && setActiveLesson(lesson)}
+                onOpenLesson={(lesson) => lesson.isAccessible && setActiveLesson(lesson)}
               />
             ))}
           </Accordion>
