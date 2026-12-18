@@ -33,7 +33,7 @@ export function TrainingHero({
           <TrainingInfo icon={Clock} label="Durée" value={`${training.durationHours} h`} />
           <TrainingInfo
             icon={Users}
-            label="Places"
+            label="Places restantes"
             value={
               training.maxSeats == null
                 ? "0/∞"
