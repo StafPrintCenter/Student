@@ -66,7 +66,13 @@ export function FinancialStatusCard({ training, trainingId, enrollment, accessMi
       </Card>
 
       {/* Monté à l'ouverture seulement : les paiements ne sont chargés qu'à ce moment-là */}
-      {paymentsOpen && <PaymentsDialog trainingId={trainingId} onClose={() => setPaymentsOpen(false)} />}
+      {
+        paymentsOpen &&
+        <PaymentsDialog
+          trainingId={trainingId}
+          onClose={() => setPaymentsOpen(false)}
+        />
+      }
     </>
   );
 }
