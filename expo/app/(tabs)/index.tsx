@@ -54,7 +54,7 @@ export default function Home() {
               <View className="flex-row items-center gap-item">
                 <Image source={coverFor(current.training.uuid)} style={{ width: 56, height: 56, borderRadius: 14 }} contentFit="cover" />
                 <View className="flex-1 gap-inline">
-                  <Text className="font-body-semibold text-[13px] leading-[18px] text-primary">CONTINUER</Text>
+                  <Text className="font-body-semibold text-[13px] leading-4.5 text-primary">CONTINUER</Text>
                   <Text className="font-display text-[20px] leading-6.5">{current.training.title}</Text>
                 </View>
               </View>
@@ -103,7 +103,7 @@ export default function Home() {
               <Pressable
                 accessibilityRole="button"
                 onPress={() => router.push("/(tabs)/paiements")}
-                className="min-h-[64px] flex-row items-center gap-item rounded-card bg-primary/10 p-inset active:opacity-80"
+                className="min-h-16 flex-row items-center gap-item rounded-card bg-primary/10 p-inset active:opacity-80"
               >
                 <View className="flex-1">
                   <Text className="text-muted-foreground">Solde à régler</Text>
@@ -117,7 +117,7 @@ export default function Home() {
               <Pressable
                 accessibilityRole="button"
                 onPress={() => router.push("/(tabs)/calendrier")}
-                className="min-h-[64px] flex-row items-center gap-item rounded-card border-hairline border-border bg-card p-inset active:opacity-80"
+                className="min-h-16 flex-row items-center gap-item rounded-card border-hairline border-border bg-card p-inset active:opacity-80"
               >
                 <Icon name="calendar" size={22} color={c.primary} />
                 <View className="flex-1">
