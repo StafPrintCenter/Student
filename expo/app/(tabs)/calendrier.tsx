@@ -165,9 +165,9 @@ export default function Calendar() {
                     accessibilityLabel={`${longDay(d)}${marked.has(dayKey(d)) ? ", avec des événements" : ""}`}
                     onPress={() => setSelected(d)}
                     style={{ width: `${100 / 7}%` }}
-                    className="min-h-13 items-center justify-center gap-[3px] active:opacity-70"
+                    className="min-h-13 items-center justify-center gap-0.75 active:opacity-70"
                   >
-                    <View className={cn("h-[36px] w-[36px] items-center justify-center rounded-full", isSelected && "bg-primary")}>
+                    <View className={cn("h-9 w-9 items-center justify-center rounded-full", isSelected && "bg-primary")}>
                       <Text
                         className={cn(
                           "font-body-medium text-[17px] leading-5.5",
@@ -177,7 +177,7 @@ export default function Calendar() {
                         {d.getDate()}
                       </Text>
                     </View>
-                    <View className={cn("h-[5px] w-[5px] rounded-full", marked.has(dayKey(d)) && "bg-primary")} />
+                    <View className={cn("h-1.25 w-1.25 rounded-full", marked.has(dayKey(d)) && "bg-primary")} />
                   </Pressable>
                 );
               })}
