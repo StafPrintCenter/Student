@@ -10,7 +10,7 @@ interface ButtonProps extends PressableProps {
   children: string;
 }
 
-const baseStyles = "min-h-[44px] items-center justify-center rounded-control px-4 py-3";
+const baseStyles = "min-h-11 items-center justify-center rounded-control px-4 py-3";
 
 // Tinted pressed state stops at 18% in dark mode: the label falls under 4.5:1 on a card beyond that.
 const variantStyles = {

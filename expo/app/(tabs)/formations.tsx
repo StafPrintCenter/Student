@@ -75,7 +75,7 @@ export default function Catalogue() {
                     accessibilityState={{ selected }}
                     onPress={() => setTheme(t)}
                     className={cn(
-                      "min-h-[44px] min-w-[44px] items-center justify-center rounded-full px-inset active:opacity-80",
+                      "min-h-11 min-w-11 items-center justify-center rounded-full px-inset active:opacity-80",
                       selected ? "bg-primary" : "border-hairline border-border bg-card",
                     )}
                   >

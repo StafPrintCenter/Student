@@ -36,7 +36,7 @@ export default function NotificationsScreen() {
               <Pressable
                 accessibilityRole="button"
                 onPress={() => readAll.mutate()}
-                className="min-h-[44px] justify-center self-end active:opacity-70"
+                className="min-h-11 justify-center self-end active:opacity-70"
               >
                 <Text className="font-body-semibold text-primary">Tout marquer comme lu</Text>
               </Pressable>

@@ -132,7 +132,7 @@ export default function Calendar() {
               accessibilityRole="button"
               accessibilityLabel={mode === "week" ? "Semaine précédente" : "Mois précédent"}
               onPress={() => move(-1)}
-              className="h-[44px] w-[44px] items-center justify-center rounded-full active:bg-muted"
+              className="h-11 w-11 items-center justify-center rounded-full active:bg-muted"
             >
               <Icon name="chevron.left" size={20} />
             </Pressable>
@@ -140,7 +140,7 @@ export default function Calendar() {
               accessibilityRole="button"
               accessibilityLabel={mode === "week" ? "Semaine suivante" : "Mois suivant"}
               onPress={() => move(1)}
-              className="h-[44px] w-[44px] items-center justify-center rounded-full active:bg-muted"
+              className="h-11 w-11 items-center justify-center rounded-full active:bg-muted"
             >
               <Icon name="chevron.right" size={20} />
             </Pressable>

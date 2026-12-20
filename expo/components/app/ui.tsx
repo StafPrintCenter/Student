@@ -179,12 +179,12 @@ export function PushHeader({ title, right, close }: { title: string; right?: Rea
         accessibilityRole="button"
         accessibilityLabel={close ? "Fermer" : "Retour"}
         onPress={() => (router.canGoBack() ? router.back() : router.replace("/(tabs)"))}
-        className="h-[44px] w-[44px] items-center justify-center rounded-full active:bg-muted"
+        className="h-11 w-11 items-center justify-center rounded-full active:bg-muted"
       >
         <Icon name={close ? "xmark" : "chevron.left"} size={22} />
       </Pressable>
       <Text className="flex-1 text-center font-display text-[20px] leading-6.5">{title}</Text>
-      <View className="min-h-[44px] min-w-[44px] items-center justify-center">{right}</View>
+      <View className="min-h-11 min-w-11 items-center justify-center">{right}</View>
     </View>
   );
 }
@@ -203,7 +203,7 @@ export function BellButton() {
       accessibilityRole="button"
       accessibilityLabel={unread ? `Notifications, ${unread} non lues` : "Notifications"}
       onPress={() => router.push("/notifications")}
-      className="h-[44px] w-[44px] items-center justify-center rounded-full active:bg-muted"
+      className="h-11 w-11 items-center justify-center rounded-full active:bg-muted"
     >
       <Icon name="bell" size={24} />
       {unread ? (

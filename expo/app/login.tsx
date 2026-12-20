@@ -66,7 +66,7 @@ export default function Login() {
 
         <View className="mt-hero gap-stack">
           <View className="h-[2px] w-[32px] bg-primary" />
-          <Text className="font-display text-[44px] leading-[52px]">{activating ? "Bienvenue" : "Bon retour"}</Text>
+          <Text className="font-display text-11 leading-[52px]">{activating ? "Bienvenue" : "Bon retour"}</Text>
           <Text className="pr-pause text-[17px] leading-[24px] text-muted-foreground">
             {activating
               ? "Choisissez un mot de passe pour activer votre compte apprenant."
@@ -129,7 +129,7 @@ export default function Login() {
                 accessibilityRole="button"
                 accessibilityLabel={show ? "Masquer le mot de passe" : "Afficher le mot de passe"}
                 onPress={() => setShow((v) => !v)}
-                className="absolute right-[4px] h-[44px] w-[44px] items-center justify-center"
+                className="absolute right-[4px] h-11 w-11 items-center justify-center"
               >
                 <Icon name={show ? "eye.slash" : "eye"} size={20} color={c.mutedForeground} />
               </Pressable>
@@ -142,7 +142,7 @@ export default function Login() {
               accessibilityRole="checkbox"
               accessibilityState={{ checked: remember }}
               onPress={() => setRemember((v) => !v)}
-              className="min-h-[44px] flex-row items-center gap-item self-start"
+              className="min-h-11 flex-row items-center gap-item self-start"
             >
               <View
                 className={

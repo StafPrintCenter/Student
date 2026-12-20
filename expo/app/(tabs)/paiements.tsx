@@ -140,7 +140,7 @@ export default function Payments() {
                           accessibilityState={{ selected }}
                           onPress={() => setEnrollmentId(r.enrollment.uuid)}
                           className={cn(
-                            "min-h-[44px] justify-center rounded-full px-inset active:opacity-80",
+                            "min-h-11 justify-center rounded-full px-inset active:opacity-80",
                             selected ? "bg-primary" : "border-hairline border-border bg-card",
                           )}
                         >
@@ -190,7 +190,7 @@ export default function Payments() {
                           accessibilityRole="button"
                           onPress={() => setAmountText(String(p.value))}
                           className={cn(
-                            "min-h-[44px] justify-center rounded-full px-inset active:opacity-80",
+                            "min-h-11 justify-center rounded-full px-inset active:opacity-80",
                             value === p.value ? "bg-primary/15" : "bg-muted",
                           )}
                         >
