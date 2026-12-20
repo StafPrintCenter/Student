@@ -179,7 +179,7 @@ export default function Payments() {
                         onChangeText={(t) => setAmountText(digits(t))}
                         accessibilityLabel="Montant à payer en francs CFA"
                         keyboardType="number-pad"
-                        className="min-h-[56px] flex-1 bg-transparent px-0 font-body-semibold text-[22px]"
+                        className="min-h-14 flex-1 bg-transparent px-0 font-body-semibold text-[22px]"
                       />
                       <Text className="font-body-medium text-muted-foreground">FCFA</Text>
                     </View>
@@ -256,7 +256,7 @@ export default function Payments() {
             accessibilityLabel={`Paiement de ${fcfa(p.amount)} le ${shortDate(p.paid_at)}${canPrint ? ", ouvrir le reçu" : ""}`}
             disabled={!canPrint}
             onPress={() => receipt(p)}
-            className="min-h-[64px] flex-row items-center gap-item py-item active:opacity-70"
+            className="min-h-16 flex-row items-center gap-item py-item active:opacity-70"
           >
             <View className="flex-1 gap-inline">
               <Text className="font-body-semibold text-[17px] leading-5.5">{fcfa(p.amount)}</Text>

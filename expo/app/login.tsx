@@ -62,7 +62,7 @@ export default function Login() {
         <Text accessibilityRole="header" className="font-display text-[22px] leading-7">
           STAF <Text className="font-display text-[22px] leading-7 text-primary">Learn</Text>
         </Text>
-        <Text className="font-body-medium text-[13px] leading-[18px] text-muted-foreground">STAF PRINT CENTER · Cotonou</Text>
+        <Text className="font-body-medium text-[13px] leading-4.5 text-muted-foreground">STAF PRINT CENTER · Cotonou</Text>
 
         <View className="mt-hero gap-stack">
           <View className="h-0.5 w-8 bg-primary" />
@@ -129,7 +129,7 @@ export default function Login() {
                 accessibilityRole="button"
                 accessibilityLabel={show ? "Masquer le mot de passe" : "Afficher le mot de passe"}
                 onPress={() => setShow((v) => !v)}
-                className="absolute right-[4px] h-11 w-11 items-center justify-center"
+                className="absolute right-1 h-11 w-11 items-center justify-center"
               >
                 <Icon name={show ? "eye.slash" : "eye"} size={20} color={c.mutedForeground} />
               </Pressable>
