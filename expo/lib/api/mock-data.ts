@@ -589,11 +589,21 @@ export const NOTIFICATIONS: NotificationItem[] = [
 ];
 
 // ---- Calendar ----
+// Une date à une heure précise, à `days` jours d'aujourd'hui.
+function at(days: number, hour: number, minute = 0) {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  d.setHours(hour, minute, 0, 0);
+  return d.toISOString();
+}
+
 export const CALENDAR: CalendarEvent[] = [
-  { ...base(), uuid: "ev-01", title: "Live : Hiérarchie & pairage", start: daysFromNow(2), end: daysFromNow(2), kind: "live", training_uuid: "tr-graphic-01", location: "Studio A" },
-  { ...base(), uuid: "ev-02", title: "Remise projet — Identité visuelle", start: daysFromNow(9), end: daysFromNow(9), kind: "assignment", training_uuid: "tr-graphic-01" },
-  { ...base(), uuid: "ev-03", title: "Examen colorimétrie", start: daysFromNow(4), end: daysFromNow(4), kind: "exam", training_uuid: "tr-print-02", location: "Salle B" },
-  { ...base(), uuid: "ev-04", title: "Rendez-vous administratif", start: daysFromNow(6), end: daysFromNow(6), kind: "appointment", location: "Accueil" },
+  { ...base(), uuid: "ev-05", title: "Atelier : grilles et composition", start: at(0, 10), end: at(0, 12), kind: "lesson", training_uuid: "tr-graphic-01", location: "Salle 2 · STAF PRINT CENTER" },
+  { ...base(), uuid: "ev-06", title: "Corrections de l'exercice de mise en page", start: at(0, 14), end: at(0, 15), kind: "live", training_uuid: "tr-graphic-01", location: "Classe en ligne" },
+  { ...base(), uuid: "ev-01", title: "Live : Hiérarchie & pairage", start: at(2, 18), end: at(2, 19, 30), kind: "live", training_uuid: "tr-graphic-01", location: "Studio A" },
+  { ...base(), uuid: "ev-03", title: "Examen colorimétrie", start: at(4, 9), end: at(4, 11), kind: "exam", training_uuid: "tr-print-02", location: "Salle B" },
+  { ...base(), uuid: "ev-04", title: "Rendez-vous administratif", start: at(6, 15), end: at(6, 15, 30), kind: "appointment", location: "Accueil" },
+  { ...base(), uuid: "ev-02", title: "Remise projet — Identité visuelle", start: at(9, 23, 59), end: at(9, 23, 59), kind: "assignment", training_uuid: "tr-graphic-01" },
 ];
 
 // ---- Documents ----

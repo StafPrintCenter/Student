@@ -40,3 +40,7 @@ export const hoursMinutes = (minutes: number) => {
   const m = minutes % 60;
   return h ? `${h} h ${pad(m)}` : `${m} min`;
 };
+export const monthYear = (d: Date) => `${MONTHS_LONG[d.getMonth()]} ${d.getFullYear()}`;
+export const dayKey = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+/** 78 (sur 100) → "15,6/20". */
+export const outOf20 = (score: number) => `${(score / 5).toFixed(1).replace(".", ",")}/20`;

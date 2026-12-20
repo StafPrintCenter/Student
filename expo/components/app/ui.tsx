@@ -1,4 +1,5 @@
 import { Image } from "expo-image";
+import { useQuery } from "@tanstack/react-query";
 import { useRouter } from "expo-router";
 import { type AndroidSymbol, type SFSymbol, SymbolView } from "expo-symbols";
 import type { ReactNode } from "react";
@@ -7,6 +8,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useTabBarClearance } from "@/components/floating-tab-bar";
 import { Text } from "@/components/ui/Text";
+import { q } from "@/lib/queries";
 import { symbolProps } from "@/lib/symbols";
 import { useThemeColors } from "@/lib/theme";
 import { cn } from "@/lib/utils";
@@ -189,4 +191,52 @@ export function PushHeader({ title, right, close }: { title: string; right?: Rea
 
 export function SectionTitle({ children }: { children: string }) {
   return <Text className="font-display text-[22px] leading-[28px]">{children}</Text>;
+}
+
+/** La cloche des onglets : ouvre les notifications et compte celles qui ne sont pas lues. */
+export function BellButton() {
+  const router = useRouter();
+  const { data } = useQuery(q.notifications);
+  const unread = (data ?? []).filter((n) => !n.read).length;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={unread ? `Notifications, ${unread} non lues` : "Notifications"}
+      onPress={() => router.push("/notifications")}
+      className="h-[44px] w-[44px] items-center justify-center rounded-full active:bg-muted"
+    >
+      <Icon name="bell" size={24} />
+      {unread ? (
+        <View className="absolute right-[4px] top-[4px] min-w-[18px] items-center rounded-full bg-primary px-[4px]">
+          <Text className="font-body-semibold text-[11px] leading-[18px] text-primary-foreground">{unread > 9 ? "9+" : unread}</Text>
+        </View>
+      ) : null}
+    </Pressable>
+  );
+}
+
+/** L'en-tête d'un onglet : la marque (ou ce que l'écran y met) à gauche, la cloche à droite. */
+export function TabHeader({ children }: { children?: ReactNode }) {
+  return (
+    <View className="flex-row items-center gap-item">
+      <View className="flex-1">
+        {children ?? (
+          <Text accessibilityRole="header" className="font-display text-[20px] leading-[26px]">
+            STAF <Text className="font-display text-[20px] leading-[26px] text-primary">Learn</Text>
+          </Text>
+        )}
+      </View>
+      <BellButton />
+    </View>
+  );
+}
+
+/** Une paire libellé / valeur sur une ligne. */
+export function Row({ label, value, strong }: { label: string; value: string; strong?: boolean }) {
+  return (
+    <View className="flex-row items-baseline justify-between gap-item">
+      <Text className="text-muted-foreground">{label}</Text>
+      <Text className={cn("flex-1 text-right", strong ? "font-body-semibold text-[17px] leading-[22px]" : "font-body-medium")}>{value}</Text>
+    </View>
+  );
 }
