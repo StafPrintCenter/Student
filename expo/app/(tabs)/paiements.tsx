@@ -208,7 +208,7 @@ export default function Payments() {
                             accessibilityState={{ checked: selected }}
                             onPress={() => setMethod(m.id)}
                             className={cn(
-                              "min-h-[52px] flex-row items-center gap-item rounded-control border px-inset active:opacity-80",
+                              "min-h-13 flex-row items-center gap-item rounded-control border px-inset active:opacity-80",
                               selected ? "border-primary bg-primary/10" : "border-border bg-background",
                             )}
                           >
@@ -231,7 +231,7 @@ export default function Payments() {
                           keyboardType="phone-pad"
                           textContentType="telephoneNumber"
                           autoComplete="tel"
-                          className="min-h-[52px] border-hairline border-border bg-background font-body text-[17px]"
+                          className="min-h-13 border-hairline border-border bg-background font-body text-[17px]"
                         />
                       </View>
                     ) : null}

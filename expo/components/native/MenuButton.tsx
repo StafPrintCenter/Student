@@ -31,7 +31,7 @@ export function MenuButton({ label, actions }: MenuButtonProps) {
         />
       </View>
       {open ? (
-        <View className="absolute right-0 top-9 z-10 min-w-[180px] overflow-hidden rounded-card border border-border bg-card shadow-lg">
+        <View className="absolute right-0 top-9 z-10 min-w-45 overflow-hidden rounded-card border border-border bg-card shadow-lg">
           {actions.map((a) => (
             <Pressable
               key={a.label}

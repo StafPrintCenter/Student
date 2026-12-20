@@ -65,8 +65,8 @@ export default function Login() {
         <Text className="font-body-medium text-[13px] leading-[18px] text-muted-foreground">STAF PRINT CENTER · Cotonou</Text>
 
         <View className="mt-hero gap-stack">
-          <View className="h-[2px] w-[32px] bg-primary" />
-          <Text className="font-display text-11 leading-[52px]">{activating ? "Bienvenue" : "Bon retour"}</Text>
+          <View className="h-0.5 w-8 bg-primary" />
+          <Text className="font-display text-11 leading-13">{activating ? "Bienvenue" : "Bon retour"}</Text>
           <Text className="pr-pause text-[17px] leading-6 text-muted-foreground">
             {activating
               ? "Choisissez un mot de passe pour activer votre compte apprenant."
@@ -93,7 +93,7 @@ export default function Login() {
                   autoCorrect={false}
                   autoComplete="email"
                   textContentType="emailAddress"
-                  className="min-h-[52px] border-hairline border-border font-body text-[17px]"
+                  className="min-h-13 border-hairline border-border font-body text-[17px]"
                 />
               )}
             />
@@ -121,7 +121,7 @@ export default function Login() {
                     autoComplete={activating ? "new-password" : "current-password"}
                     textContentType={activating ? "newPassword" : "password"}
                     onSubmitEditing={submit}
-                    className="min-h-[52px] border-hairline border-border pr-[52px] font-body text-[17px]"
+                    className="min-h-13 border-hairline border-border pr-13 font-body text-[17px]"
                   />
                 )}
               />
