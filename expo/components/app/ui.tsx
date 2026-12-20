@@ -64,7 +64,7 @@ export type PillTone = keyof typeof pillTones;
 export function Pill({ label, tone = "primary" }: { label: string; tone?: PillTone }) {
   const [bg, fg] = pillTones[tone];
   return (
-    <View className={cn("self-start rounded-full px-[10px] py-[4px]", bg)}>
+    <View className={cn("self-start rounded-full px-2.5 py-[4px]", bg)}>
       <Text className={cn("font-body-medium text-[13px] leading-[18px]", fg)}>{label}</Text>
     </View>
   );
@@ -97,7 +97,7 @@ export function PrimaryButton({
       disabled={off}
       onPress={onPress}
       className={cn(
-        "min-h-[52px] flex-row items-center justify-center gap-stack rounded-control px-inset active:opacity-80",
+        "min-h-13 flex-row items-center justify-center gap-stack rounded-control px-inset active:opacity-80",
         solid ? "bg-primary" : "border border-primary bg-transparent",
         off && "opacity-50",
         className,

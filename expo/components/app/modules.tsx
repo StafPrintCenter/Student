@@ -60,13 +60,13 @@ export function ModuleList({
                     accessibilityRole="button"
                     accessibilityLabel={`${l.title}, ${kindLabel[l.kind]}, ${l.duration_minutes} minutes${l.completed ? ", terminée" : ""}${locked ? ", verrouillée" : ""}`}
                     onPress={() => onOpen(l)}
-                    className={cn("min-h-[52px] flex-row items-center gap-item px-inset py-stack active:bg-muted", active && "bg-primary/10")}
+                    className={cn("min-h-13 flex-row items-center gap-item px-inset py-stack active:bg-muted", active && "bg-primary/10")}
                   >
-                    <Text className={cn("w-[32px] font-body-medium", active ? "text-primary" : "text-muted-foreground")}>
+                    <Text className={cn("w-8 font-body-medium", active ? "text-primary" : "text-muted-foreground")}>
                       {mi + 1}.{li + 1}
                     </Text>
                     <View className="flex-1">
-                      <Text className={cn("text-[15px] leading-[21px]", active && "font-body-semibold text-primary")}>{l.title}</Text>
+                      <Text className={cn("text-[15px] leading-5.25", active && "font-body-semibold text-primary")}>{l.title}</Text>
                       <Text variant="caption">
                         {kindLabel[l.kind]} · {l.duration_minutes} min
                       </Text>
