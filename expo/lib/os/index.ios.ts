@@ -1,5 +1,5 @@
 /**
- * The app's Home Screen quick actions and, in a shell built with the `LovableControls` native module, its
+ * The app's Home Screen quick actions and, in a shell built with the `StafOSControls` native module, its
  * Control Center / Lock Screen / Action button controls.
  *
  *   publishOS({
@@ -38,15 +38,15 @@ type ControlEvent = {
   at: number;
 };
 
-type LovableControlsModule = {
+type StafOSControlsModule = {
   configure(slots: Record<string, OSControl>): void;
   getState(): { events: ControlEvent[] };
   removeEvents(ids: string[]): void;
 };
 
-const Controls = requireOptionalNativeModule<LovableControlsModule>("LovableControls");
+const Controls = requireOptionalNativeModule<StafOSControlsModule>("StafOSControls");
 
-/** True in a shell built with `LovableControls`; quick actions need only expo-quick-actions. */
+/** True in a shell built with `StafOSControls`; quick actions need only expo-quick-actions. */
 export const isOSAvailable = Controls != null;
 
 let queue: Promise<unknown> = Promise.resolve();
@@ -79,7 +79,7 @@ export function publishOS(config: OSConfig): Promise<void> {
 
 type QuickParams = { params?: { route?: string; action?: string } };
 
-let openRoute: (route: string) => void = () => {};
+let openRoute: (route: string) => void = () => { };
 
 function deliver(invocation: OSInvocation) {
   if (invocation.kind === "action") deliverAction(invocation);

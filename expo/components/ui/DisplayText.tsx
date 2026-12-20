@@ -27,7 +27,7 @@ interface DisplayTextProps extends Omit<TextProps, "children"> {
 /**
  * Large type on its box, sized through props so `fit` can shrink one line to the width it has.
  *
- * `DisplayText.native.tsx` from Lovable's `expo-skia` skill puts the ink on the edges and gives `trim` its effect.
+ * The native Skia implementation puts the ink on the edges and gives `trim` its effect.
  * It sets its margins and, when centered, its `transform`: offset it with a wrapping `View`, not `style` or `className`.
  */
 export function DisplayText({

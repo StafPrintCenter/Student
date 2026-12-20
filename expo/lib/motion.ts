@@ -139,7 +139,7 @@ export function useSnapDrag({ points, axis = "y", size, duration = tempo.card, o
   return { offset, pan };
 }
 
-const SEEN_KEY = "lovable.entrance.seen";
+const SEEN_KEY = "staf.learn.entrance.seen";
 // iOS reads NSUserDefaults synchronously at launch, so the first frame already knows; elsewhere storage answers later.
 const seenScreens = new Set<string>(Platform.OS === "ios" ? ((Settings.get(SEEN_KEY) as string[] | undefined) ?? []) : []);
 let seenLoaded = Platform.OS === "ios";
@@ -149,7 +149,7 @@ if (!seenLoaded) {
     .then((raw) => {
       for (const key of raw ? (JSON.parse(raw) as string[]) : []) seenScreens.add(key);
     })
-    .catch(() => {})
+    .catch(() => { })
     .finally(() => {
       seenLoaded = true;
       seenListeners.forEach((l) => l());
@@ -176,7 +176,7 @@ function markSeen(screen: string) {
   seenScreens.add(screen);
   const all = [...seenScreens];
   if (Platform.OS === "ios") Settings.set({ [SEEN_KEY]: all });
-  else AsyncStorage.setItem(SEEN_KEY, JSON.stringify(all)).catch(() => {});
+  else AsyncStorage.setItem(SEEN_KEY, JSON.stringify(all)).catch(() => { });
 }
 
 const RISE = 16;

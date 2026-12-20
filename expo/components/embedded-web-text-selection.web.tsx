@@ -1,8 +1,5 @@
 import { useEffect } from "react";
-import { Platform } from "react-native";
-
-const isEmbeddedWeb =
-  Platform.OS === "web" && typeof window !== "undefined" && window.parent !== window;
+import { isEmbeddedWeb } from "../lib/platform";
 
 // No !important: react-native-web's atomic classes (Text selectable /
 // style.userSelect, pressable cursors) must still win over these defaults.
@@ -25,7 +22,7 @@ input, textarea, [contenteditable="true"], [contenteditable="plaintext-only"] {
 }
 `;
 
-export function LovablePreviewTextSelection() {
+export function EmbeddedWebTextSelection() {
   useEffect(() => {
     if (!__DEV__ || !isEmbeddedWeb) return;
     const style = document.createElement("style");

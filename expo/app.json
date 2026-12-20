@@ -22,7 +22,7 @@
       "output": "single"
     },
     "plugins": [
-      "./plugins/lovable-android-min-sdk",
+      "./plugins/with-android-min-sdk",
       "expo-router",
       "expo-asset",
       "expo-status-bar",

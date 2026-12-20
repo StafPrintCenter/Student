@@ -12,8 +12,8 @@ const resolveRequest = config.resolver.resolveRequest;
 config.resolver.resolveRequest = (context, moduleName, platform) =>
   (resolveRequest ?? context.resolveRequest)(context, moduleName === "three" ? "three/webgpu" : moduleName, platform);
 
-// Lovable sandboxes set METRO_CACHE_ROOT to a disk that survives restarts;
-// unset (e.g. an exported project), Metro keeps its default tmpdir cache.
+// Hosted development environments can set METRO_CACHE_ROOT to a persistent cache location;
+// otherwise Metro keeps its default tmpdir cache.
 if (process.env.METRO_CACHE_ROOT) {
   const crypto = require("crypto");
   const fs = require("fs");
@@ -31,7 +31,7 @@ if (process.env.METRO_CACHE_ROOT) {
     let generation = "";
     try {
       generation = fs.readFileSync(marker, "utf8").trim();
-    } catch {}
+    } catch { }
     if (!generationName.test(generation)) {
       generation = `gen-${crypto.randomBytes(8).toString("hex")}`;
       fs.mkdirSync(path.dirname(marker), { recursive: true });

@@ -44,7 +44,7 @@ type NativeModule = {
   addListener(event: "onControllerChange", listener: (event: { source: PadSource }) => void): { remove(): void };
 };
 
-const native = requireOptionalNativeModule<NativeModule>("LovableGameController");
+const native = requireOptionalNativeModule<NativeModule>("StafGameController");
 
 // Held for the app's lifetime: the UI runtime resolves the native pad by this object's id.
 let pad: PadObject | null = null;
@@ -64,11 +64,11 @@ export function readPad(padId: number): number[] {
   "worklet";
   if (!padId) return [];
   const g = globalThis as any;
-  if (g.__lovablePadId !== padId) {
-    g.__lovablePad = g.expo.SharedObject.__resolveInWorklet(padId);
-    g.__lovablePadId = padId;
+  if (g.__stafPadId !== padId) {
+    g.__stafPad = g.expo.SharedObject.__resolveInWorklet(padId);
+    g.__stafPadId = padId;
   }
-  return g.__lovablePad.read();
+  return g.__stafPad.read();
 }
 
 export function padSource(snapshot: number[]): PadSource {
@@ -134,5 +134,5 @@ type TouchControlsProps = ViewProps & { elements: PadElement[]; hapticButtons?: 
 
 /** Apple's Touch Controller (iOS 26+) as a transparent overlay; lay it over the game with absoluteFill. */
 export const TouchControls: ComponentType<TouchControlsProps> | null = native
-  ? requireNativeView<TouchControlsProps>("LovableGameController")
+  ? requireNativeView<TouchControlsProps>("StafGameController")
   : null;

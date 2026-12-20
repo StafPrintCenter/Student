@@ -63,7 +63,7 @@ function reportUnhandledRejection(id: number, rejection: unknown) {
 
 // Dev-only: capability rejections in a simulator (no camera or similar hardware)
 // show a dismissible notice instead of the fatal developer error overlay.
-export function LovableSimulatorGuard({ children }: { children: ReactNode }) {
+export function SimulatorGuard({ children }: { children: ReactNode }) {
   const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => {
@@ -95,8 +95,8 @@ export function LovableSimulatorGuard({ children }: { children: ReactNode }) {
         }
         console.warn(
           `Promise rejection handled (id: ${id})\n` +
-            "This means you can ignore any previous messages of the form " +
-            `"Uncaught (in promise, id: ${id})"`,
+          "This means you can ignore any previous messages of the form " +
+          `"Uncaught (in promise, id: ${id})"`,
         );
       },
     });

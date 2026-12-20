@@ -15,13 +15,12 @@ import { useEffect, useLayoutEffect } from "react";
 import { Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
-import { LovablePreviewErrorReporter } from "../components/lovable-preview-error-reporter";
-import { isEmbeddedWeb, LovablePreviewSafeArea } from "../components/lovable-preview-safe-area";
-import { LovablePreviewTextSelection } from "../components/lovable-preview-text-selection";
-import { LovableSimulatorGuard } from "../components/lovable-simulator-guard";
+import { EmbeddedWebTextSelection } from "../components/embedded-web-text-selection";
+import { SimulatorGuard } from "../components/simulator-guard";
 import { platformStackOptions } from "../components/native/stackOptions";
 import { OSBridge } from "../components/os/OSBridge";
 import { ExpandHost } from "../components/ui/ExpandCard";
+import { isEmbeddedWeb } from "../lib/platform";
 import { ReduceMotionSync, useEntranceReady } from "../lib/motion";
 import { navigationThemes, useAppColorScheme } from "../lib/theme";
 import { ToastHost } from "../components/ui/Toast";
@@ -117,13 +116,11 @@ export default function RootLayout() {
     // Native gesture components need this root, and Expo Router does not provide it.
     <GestureHandlerRootView style={{ flex: 1 }}>
       <SafeAreaProvider>
-        <LovablePreviewErrorReporter>
-          <LovablePreviewSafeArea>
-            <LovableSimulatorGuard>
-              <PersistQueryClientProvider client={queryClient} persistOptions={{ persister, maxAge: DAY }}>
-              <AuthProvider>
+        <SimulatorGuard>
+          <PersistQueryClientProvider client={queryClient} persistOptions={{ persister, maxAge: DAY }}>
+            <AuthProvider>
               <ThemeProvider value={navigationThemes[scheme]}>
-                <LovablePreviewTextSelection />
+                <EmbeddedWebTextSelection />
                 <ReduceMotionSync />
                 <OSBridge />
                 <StatusBar style="auto" />
@@ -138,11 +135,9 @@ export default function RootLayout() {
                 <AuthGate />
                 <ToastHost />
               </ThemeProvider>
-              </AuthProvider>
-              </PersistQueryClientProvider>
-            </LovableSimulatorGuard>
-          </LovablePreviewSafeArea>
-        </LovablePreviewErrorReporter>
+            </AuthProvider>
+          </PersistQueryClientProvider>
+        </SimulatorGuard>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );

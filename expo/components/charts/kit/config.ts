@@ -9,7 +9,7 @@ export type ChartColors = { primary: string; background: string; foreground: str
 
 /** What the charts take from the app. A field left unset keeps the default named on it. */
 export type ChartsConfig = {
-  /** Default: the Lovable Expo template's palette for the scheme. */
+  /** Default: the app's built-in palette for the scheme. */
   colors?: ChartColors;
   /** Default: the system colour scheme. */
   scheme?: Scheme;
@@ -24,7 +24,7 @@ const palette: Record<Scheme, ChartColors> = {
   dark: { primary: "#409cff", background: "#000000", foreground: "#ffffff", mutedForeground: "#98989d" },
 };
 
-const noTick = () => {};
+const noTick = () => { };
 
 const ChartsContext = createContext<ChartsConfig>({});
 
