@@ -107,7 +107,7 @@ export function PrimaryButton({
         <ActivityIndicator color={solid ? c.primaryForeground : c.primary} />
       ) : (
         <>
-          <Text className={cn("font-body-semibold text-[17px] leading-[22px]", solid ? "text-primary-foreground" : "text-primary")}>
+          <Text className={cn("font-body-semibold text-[17px] leading-5.5", solid ? "text-primary-foreground" : "text-primary")}>
             {label}
           </Text>
           {icon ? <Icon name={icon} size={18} color={solid ? c.primaryForeground : c.primary} /> : null}
@@ -183,14 +183,14 @@ export function PushHeader({ title, right, close }: { title: string; right?: Rea
       >
         <Icon name={close ? "xmark" : "chevron.left"} size={22} />
       </Pressable>
-      <Text className="flex-1 text-center font-display text-[20px] leading-[26px]">{title}</Text>
+      <Text className="flex-1 text-center font-display text-[20px] leading-6.5">{title}</Text>
       <View className="min-h-[44px] min-w-[44px] items-center justify-center">{right}</View>
     </View>
   );
 }
 
 export function SectionTitle({ children }: { children: string }) {
-  return <Text className="font-display text-[22px] leading-[28px]">{children}</Text>;
+  return <Text className="font-display text-[22px] leading-7">{children}</Text>;
 }
 
 /** La cloche des onglets : ouvre les notifications et compte celles qui ne sont pas lues. */
@@ -221,8 +221,8 @@ export function TabHeader({ children }: { children?: ReactNode }) {
     <View className="flex-row items-center gap-item">
       <View className="flex-1">
         {children ?? (
-          <Text accessibilityRole="header" className="font-display text-[20px] leading-[26px]">
-            STAF <Text className="font-display text-[20px] leading-[26px] text-primary">Learn</Text>
+          <Text accessibilityRole="header" className="font-display text-[20px] leading-6.5">
+            STAF <Text className="font-display text-[20px] leading-6.5 text-primary">Learn</Text>
           </Text>
         )}
       </View>
@@ -236,7 +236,7 @@ export function Row({ label, value, strong }: { label: string; value: string; st
   return (
     <View className="flex-row items-baseline justify-between gap-item">
       <Text className="text-muted-foreground">{label}</Text>
-      <Text className={cn("flex-1 text-right", strong ? "font-body-semibold text-[17px] leading-[22px]" : "font-body-medium")}>{value}</Text>
+      <Text className={cn("flex-1 text-right", strong ? "font-body-semibold text-[17px] leading-5.5" : "font-body-medium")}>{value}</Text>
     </View>
   );
 }

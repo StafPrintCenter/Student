@@ -59,8 +59,8 @@ export default function Login() {
         {...keyboardScrollProps}
         contentContainerStyle={{ ...readable, paddingTop: insets.top + 32, paddingBottom: insets.bottom + 32, paddingHorizontal: 20 }}
       >
-        <Text accessibilityRole="header" className="font-display text-[22px] leading-[28px]">
-          STAF <Text className="font-display text-[22px] leading-[28px] text-primary">Learn</Text>
+        <Text accessibilityRole="header" className="font-display text-[22px] leading-7">
+          STAF <Text className="font-display text-[22px] leading-7 text-primary">Learn</Text>
         </Text>
         <Text className="font-body-medium text-[13px] leading-[18px] text-muted-foreground">STAF PRINT CENTER · Cotonou</Text>
 
@@ -153,7 +153,7 @@ export default function Login() {
               >
                 {remember ? <Icon name="checkmark" size={16} color={c.primaryForeground} /> : null}
               </View>
-              <Text className="text-[17px] leading-[22px]">Se souvenir de moi</Text>
+              <Text className="text-[17px] leading-5.5">Se souvenir de moi</Text>
             </Pressable>
           )}
 

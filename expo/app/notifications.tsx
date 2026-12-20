@@ -48,7 +48,7 @@ export default function NotificationsScreen() {
             <View className="flex-row gap-item py-inset">
               <View className={item.read ? "mt-[7px] h-[8px] w-[8px]" : "mt-[7px] h-[8px] w-[8px] rounded-full bg-primary"} />
               <View className="flex-1 gap-inline">
-                <Text className="font-body-semibold text-[17px] leading-[22px]">{item.title}</Text>
+                <Text className="font-body-semibold text-[17px] leading-5.5">{item.title}</Text>
                 <Text className="text-muted-foreground">{item.body}</Text>
               </View>
             </View>

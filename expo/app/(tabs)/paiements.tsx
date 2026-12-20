@@ -118,7 +118,7 @@ export default function Payments() {
         ListHeaderComponent={
           <View className="gap-inset pb-stack">
             <TabHeader />
-            <Text accessibilityRole="header" className="font-display text-[34px] leading-[42px]">
+            <Text accessibilityRole="header" className="font-display text-[34px] leading-10.5">
               Paiements
             </Text>
             {summary.isPending ? (
@@ -155,7 +155,7 @@ export default function Payments() {
                   <View className="flex-row items-center gap-item">
                     <Image source={coverFor(row.training.uuid)} style={{ width: 48, height: 48, borderRadius: 12 }} contentFit="cover" />
                     <View className="flex-1">
-                      <Text className="font-body-semibold text-[17px] leading-[22px]">{row.training.title}</Text>
+                      <Text className="font-body-semibold text-[17px] leading-5.5">{row.training.title}</Text>
                       <Text variant="caption">Formation certifiante · STAF Learn</Text>
                     </View>
                   </View>
@@ -172,7 +172,7 @@ export default function Payments() {
 
                 {due > 0 ? (
                   <Surface className="gap-item">
-                    <Text className="font-display text-[20px] leading-[26px]">Payer maintenant</Text>
+                    <Text className="font-display text-[20px] leading-6.5">Payer maintenant</Text>
                     <View className="flex-row items-center gap-stack rounded-control border-hairline border-border bg-background px-inset">
                       <Input
                         value={groups(value)}
@@ -213,7 +213,7 @@ export default function Payments() {
                             )}
                           >
                             <Icon name={m.icon} size={20} color={selected ? c.primary : c.mutedForeground} />
-                            <Text className={cn("flex-1 font-body-medium text-[17px] leading-[22px]", selected && "text-primary")}>{m.label}</Text>
+                            <Text className={cn("flex-1 font-body-medium text-[17px] leading-5.5", selected && "text-primary")}>{m.label}</Text>
                             {selected ? <Icon name="checkmark.circle.fill" size={20} color={c.primary} /> : null}
                           </Pressable>
                         );
@@ -243,7 +243,7 @@ export default function Payments() {
                 )}
               </>
             )}
-            <Text className="mt-inset font-display text-[22px] leading-[28px]">Historique</Text>
+            <Text className="mt-inset font-display text-[22px] leading-7">Historique</Text>
             {history.isPending ? <ScreenSkeleton /> : null}
           </View>
         }
@@ -259,7 +259,7 @@ export default function Payments() {
             className="min-h-[64px] flex-row items-center gap-item py-item active:opacity-70"
           >
             <View className="flex-1 gap-inline">
-              <Text className="font-body-semibold text-[17px] leading-[22px]">{fcfa(p.amount)}</Text>
+              <Text className="font-body-semibold text-[17px] leading-5.5">{fcfa(p.amount)}</Text>
               <Text variant="caption">
                 {shortDate(p.paid_at)} · {methodNames[p.method]} · {p.reference}
               </Text>

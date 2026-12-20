@@ -41,10 +41,10 @@ export function ModuleList({
               accessibilityRole="button"
               accessibilityState={{ expanded }}
               onPress={() => setOpen(expanded ? null : mi)}
-              className="min-h-[56px] flex-row items-center gap-item px-inset py-item active:bg-muted"
+              className="min-h-14 flex-row items-center gap-item px-inset py-item active:bg-muted"
             >
               <View className="flex-1">
-                <Text className="font-body-semibold text-[17px] leading-[22px]">
+                <Text className="font-body-semibold text-[17px] leading-5.5">
                   Module {mi + 1} · {m.title}
                 </Text>
               </View>

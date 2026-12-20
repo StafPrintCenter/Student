@@ -38,13 +38,13 @@ const weekStart = (d: Date) => addDays(d, -((d.getDay() + 6) % 7));
 function EntryCard({ entry, dated }: { entry: Entry; dated?: boolean }) {
   return (
     <Surface className="flex-row gap-item">
-      <View className="w-[64px]">
-        <Text className="font-body-semibold text-[17px] leading-[22px]">{dated ? shortDate(entry.date) : entry.time}</Text>
+      <View className="w-16">
+        <Text className="font-body-semibold text-[17px] leading-5.5">{dated ? shortDate(entry.date) : entry.time}</Text>
         {dated ? <Text variant="caption">{DAYS_SHORT[entry.date.getDay()]}</Text> : null}
       </View>
       <View className="flex-1 gap-inline">
         <Pill label={entry.label} tone={entry.tone} />
-        <Text className="font-body-semibold text-[17px] leading-[22px]">{entry.title}</Text>
+        <Text className="font-body-semibold text-[17px] leading-5.5">{entry.title}</Text>
         {entry.detail ? <Text className="text-muted-foreground">{entry.detail}</Text> : null}
       </View>
     </Surface>
@@ -115,7 +115,7 @@ export default function Calendar() {
       ListHeaderComponent={
         <View className="gap-inset">
           <TabHeader />
-          <Text accessibilityRole="header" className="font-display text-[34px] leading-[42px]">
+          <Text accessibilityRole="header" className="font-display text-[34px] leading-10.5">
             Calendrier
           </Text>
           <SegmentedControl
@@ -127,7 +127,7 @@ export default function Calendar() {
             onChange={setMode}
           />
           <View className="flex-row items-center">
-            <Text className="flex-1 font-body-semibold text-[17px] capitalize leading-[22px]">{monthYear(selected)}</Text>
+            <Text className="flex-1 font-body-semibold text-[17px] capitalize leading-5.5">{monthYear(selected)}</Text>
             <Pressable
               accessibilityRole="button"
               accessibilityLabel={mode === "week" ? "Semaine précédente" : "Mois précédent"}
@@ -170,7 +170,7 @@ export default function Calendar() {
                     <View className={cn("h-[36px] w-[36px] items-center justify-center rounded-full", isSelected && "bg-primary")}>
                       <Text
                         className={cn(
-                          "font-body-medium text-[17px] leading-[22px]",
+                          "font-body-medium text-[17px] leading-5.5",
                           isSelected ? "text-primary-foreground" : outside ? "text-muted-foreground" : sameDay(d, today) ? "text-primary" : "text-foreground",
                         )}
                       >
@@ -183,7 +183,7 @@ export default function Calendar() {
               })}
             </View>
           </View>
-          <Text className="font-display text-[22px] leading-[28px]">{longDay(selected)}</Text>
+          <Text className="font-display text-[22px] leading-7">{longDay(selected)}</Text>
           {calendar.isPending ? <ScreenSkeleton /> : null}
           {calendar.isError ? <ErrorState message="Le calendrier n'a pas pu être chargé." onRetry={calendar.refetch} /> : null}
         </View>
@@ -195,7 +195,7 @@ export default function Calendar() {
       ListFooterComponent={
         soon.length ? (
           <View className="mt-group gap-item">
-            <Text className="font-display text-[22px] leading-[28px]">Bientôt</Text>
+            <Text className="font-display text-[22px] leading-7">Bientôt</Text>
             {soon.map((e) => (
               <EntryCard key={e.id} entry={e} dated />
             ))}

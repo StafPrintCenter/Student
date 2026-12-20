@@ -41,11 +41,11 @@ export default function Home() {
             <TabHeader>
               <View className="flex-row items-center gap-item">
                 <Avatar name={`${data.student.first_name} ${data.student.last_name}`} photo={data.student.photo_url || undefined} />
-                <Text className="flex-1 text-[17px] leading-[22px] text-muted-foreground">Bonjour, {data.student.first_name}</Text>
+                <Text className="flex-1 text-[17px] leading-5.5 text-muted-foreground">Bonjour, {data.student.first_name}</Text>
               </View>
             </TabHeader>
-            <Text accessibilityRole="header" className="font-display text-[34px] leading-[42px]">
-              Votre <Text className="font-display-italic text-[34px] leading-[42px] text-primary">atelier</Text> d'apprentissage
+            <Text accessibilityRole="header" className="font-display text-[34px] leading-10.5">
+              Votre <Text className="font-display-italic text-[34px] leading-10.5 text-primary">atelier</Text> d'apprentissage
             </Text>
           </View>
 
@@ -55,7 +55,7 @@ export default function Home() {
                 <Image source={coverFor(current.training.uuid)} style={{ width: 56, height: 56, borderRadius: 14 }} contentFit="cover" />
                 <View className="flex-1 gap-inline">
                   <Text className="font-body-semibold text-[13px] leading-[18px] text-primary">CONTINUER</Text>
-                  <Text className="font-display text-[20px] leading-[26px]">{current.training.title}</Text>
+                  <Text className="font-display text-[20px] leading-6.5">{current.training.title}</Text>
                 </View>
               </View>
               {next ? (
@@ -81,7 +81,7 @@ export default function Home() {
             </Surface>
           ) : (
             <Surface className="gap-item">
-              <Text className="font-display text-[20px] leading-[26px]">Aucune formation en cours</Text>
+              <Text className="font-display text-[20px] leading-6.5">Aucune formation en cours</Text>
               <Text className="text-muted-foreground">Choisissez une formation pour commencer à apprendre.</Text>
               <PrimaryButton label="Voir les formations" onPress={() => router.push("/(tabs)/formations")} />
             </Surface>
@@ -90,11 +90,11 @@ export default function Home() {
           <View className="flex-row gap-item">
             <Surface className="flex-1 gap-inline">
               <Text className="text-muted-foreground">Progression</Text>
-              <Text className="font-display text-[34px] leading-[42px]">{data.overall_progress} %</Text>
+              <Text className="font-display text-[34px] leading-10.5">{data.overall_progress} %</Text>
             </Surface>
             <Surface className="flex-1 gap-inline">
               <Text className="text-muted-foreground">Assiduité</Text>
-              <Text className="font-display text-[34px] leading-[42px]">{data.attendance_percentage} %</Text>
+              <Text className="font-display text-[34px] leading-10.5">{data.attendance_percentage} %</Text>
             </Surface>
           </View>
 
@@ -107,9 +107,9 @@ export default function Home() {
               >
                 <View className="flex-1">
                   <Text className="text-muted-foreground">Solde à régler</Text>
-                  <Text className="font-body-semibold text-[20px] leading-[26px]">{fcfa(data.outstanding_balance)}</Text>
+                  <Text className="font-body-semibold text-[20px] leading-6.5">{fcfa(data.outstanding_balance)}</Text>
                 </View>
-                <Text className="font-body-semibold text-[17px] leading-[22px] text-primary">Payer</Text>
+                <Text className="font-body-semibold text-[17px] leading-5.5 text-primary">Payer</Text>
                 <Icon name="arrow.right" size={18} color={c.primary} />
               </Pressable>
             ) : null}
@@ -122,7 +122,7 @@ export default function Home() {
                 <Icon name="calendar" size={22} color={c.primary} />
                 <View className="flex-1">
                   <Text className="text-muted-foreground">Prochaine session</Text>
-                  <Text className="font-body-semibold text-[17px] leading-[22px]">
+                  <Text className="font-body-semibold text-[17px] leading-5.5">
                     {dayAndDate(session.start)} · {clock(session.start)}
                   </Text>
                   <Text variant="caption">{session.title}</Text>

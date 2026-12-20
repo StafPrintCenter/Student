@@ -47,7 +47,7 @@ export default function Catalogue() {
         ListHeaderComponent={
           <View className="gap-inset">
             <TabHeader />
-            <Text accessibilityRole="header" className="font-display text-[34px] leading-[42px]">
+            <Text accessibilityRole="header" className="font-display text-[34px] leading-10.5">
               Formations
             </Text>
             <View className="justify-center">
@@ -59,9 +59,9 @@ export default function Catalogue() {
                 placeholderTextColor={c.mutedForeground}
                 returnKeyType="search"
                 autoCorrect={false}
-                className="min-h-[48px] border-hairline border-border pl-[44px] font-body text-[17px]"
+                className="min-h-12 border-hairline border-border pl-11 font-body text-[17px]"
               />
-              <View className="absolute left-[14px]" pointerEvents="none">
+              <View className="absolute left-3.5" pointerEvents="none">
                 <Icon name="magnifyingglass" size={20} color={c.mutedForeground} />
               </View>
             </View>
@@ -93,7 +93,7 @@ export default function Catalogue() {
         ListEmptyComponent={
           trainings.isSuccess ? (
             <View className="items-center gap-stack py-pause">
-              <Text className="font-display text-[20px] leading-[26px]">Aucune formation trouvée</Text>
+              <Text className="font-display text-[20px] leading-6.5">Aucune formation trouvée</Text>
               <Text className="text-center text-muted-foreground">Essayez un autre mot ou une autre catégorie.</Text>
             </View>
           ) : undefined
@@ -113,12 +113,12 @@ export default function Catalogue() {
                   <Pill label={t.level} tone="muted" />
                   {enrolled.has(t.uuid) ? <Pill label="Inscrit" tone="success" /> : null}
                 </View>
-                <Text className="font-display text-[20px] leading-[26px]">{t.title}</Text>
+                <Text className="font-display text-[20px] leading-6.5">{t.title}</Text>
                 <Text className="text-muted-foreground">
                   {t.duration} · {t.location}
                 </Text>
                 <View className="flex-row items-baseline justify-between gap-item">
-                  <Text className="font-body-semibold text-[17px] leading-[22px]">{fcfa(t.price)}</Text>
+                  <Text className="font-body-semibold text-[17px] leading-5.5">{fcfa(t.price)}</Text>
                   {enrolled.has(t.uuid) ? null : (
                     <Text className="flex-1 text-right text-muted-foreground">
                       {left > 0 ? `${left} place${left > 1 ? "s" : ""} restante${left > 1 ? "s" : ""}` : "Complet"}
