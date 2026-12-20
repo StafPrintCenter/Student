@@ -44,7 +44,7 @@ export function ProgressBar({ value, className }: { value: number; className?: s
     <View
       accessibilityRole="progressbar"
       accessibilityValue={{ min: 0, max: 100, now: Math.round(pct) }}
-      className={cn("h-[8px] overflow-hidden rounded-full bg-muted", className)}
+      className={cn("h-2 overflow-hidden rounded-full bg-muted", className)}
     >
       <View className="h-full rounded-full bg-primary" style={{ width: `${pct}%` }} />
     </View>
@@ -64,8 +64,8 @@ export type PillTone = keyof typeof pillTones;
 export function Pill({ label, tone = "primary" }: { label: string; tone?: PillTone }) {
   const [bg, fg] = pillTones[tone];
   return (
-    <View className={cn("self-start rounded-full px-2.5 py-[4px]", bg)}>
-      <Text className={cn("font-body-medium text-[13px] leading-[18px]", fg)}>{label}</Text>
+    <View className={cn("self-start rounded-full px-2.5 py-1", bg)}>
+      <Text className={cn("font-body-medium text-[13px] leading-4.5", fg)}>{label}</Text>
     </View>
   );
 }
@@ -128,10 +128,10 @@ export function Skeleton({ className }: { className?: string }) {
 export function ScreenSkeleton() {
   return (
     <View className="gap-item px-margin pt-group" accessibilityLabel="Chargement">
-      <Skeleton className="h-[34px] w-2/3" />
-      <Skeleton className="h-[160px]" />
-      <Skeleton className="h-[84px]" />
-      <Skeleton className="h-[84px]" />
+      <Skeleton className="h-8.5 w-2/3" />
+      <Skeleton className="h-40" />
+      <Skeleton className="h-21" />
+      <Skeleton className="h-21" />
     </View>
   );
 }
@@ -207,8 +207,8 @@ export function BellButton() {
     >
       <Icon name="bell" size={24} />
       {unread ? (
-        <View className="absolute right-[4px] top-[4px] min-w-[18px] items-center rounded-full bg-primary px-[4px]">
-          <Text className="font-body-semibold text-[11px] leading-[18px] text-primary-foreground">{unread > 9 ? "9+" : unread}</Text>
+        <View className="absolute right-1 top-1 min-w-4.5 items-center rounded-full bg-primary px-1">
+          <Text className="font-body-semibold text-[11px] leading-4.5 text-primary-foreground">{unread > 9 ? "9+" : unread}</Text>
         </View>
       ) : null}
     </Pressable>

@@ -67,7 +67,7 @@ export default function Login() {
         <View className="mt-hero gap-stack">
           <View className="h-[2px] w-[32px] bg-primary" />
           <Text className="font-display text-11 leading-[52px]">{activating ? "Bienvenue" : "Bon retour"}</Text>
-          <Text className="pr-pause text-[17px] leading-[24px] text-muted-foreground">
+          <Text className="pr-pause text-[17px] leading-6 text-muted-foreground">
             {activating
               ? "Choisissez un mot de passe pour activer votre compte apprenant."
               : "Connectez-vous pour reprendre votre apprentissage."}
@@ -147,8 +147,8 @@ export default function Login() {
               <View
                 className={
                   remember
-                    ? "h-[24px] w-[24px] items-center justify-center rounded-[7px] bg-primary"
-                    : "h-[24px] w-[24px] rounded-[7px] border border-border bg-card"
+                    ? "h-6 w-6 items-center justify-center rounded-[7px] bg-primary"
+                    : "h-6 w-6 rounded-[7px] border border-border bg-card"
                 }
               >
                 {remember ? <Icon name="checkmark" size={16} color={c.primaryForeground} /> : null}
