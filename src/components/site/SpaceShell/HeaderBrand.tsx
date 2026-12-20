@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { SidebarHeader } from "@/components/ui/sidebar";
-import logo from "@/assets/logos.json";
+import logo from "@/assets/logos";
 import { SITE } from "@/data/site";
 
 export function SpaceHeaderBrand({ onNavClick }: { onNavClick: () => void }) {

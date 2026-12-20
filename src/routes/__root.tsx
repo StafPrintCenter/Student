@@ -4,7 +4,7 @@ import { type ReactNode } from "react";
 import { Toaster } from "sonner";
 import appCss from "../styles.css?url";
 import { SITE } from "@/data/site";
-import logo from "@/assets/logos.json";
+import logo from "@/assets/logos";
 import { NotFoundComponent, ErrorComponent } from "@/components/errors";
 import { HealthAutoRefresh } from "@/components/pages/health/AutoRefresh";
 import { useSpcPageContext } from "@/lib/spc-intelligence";

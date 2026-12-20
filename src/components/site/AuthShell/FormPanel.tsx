@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { BookOpen, ExternalLink } from "lucide-react";
 import { SITE } from "@/data/site";
-import logo from "@/assets/logos.json";
+import logo from "@/assets/logos";
 import { SocialLinks } from "@/components/site/SocialLinks";
 
 interface AuthShellFormPanelProps {

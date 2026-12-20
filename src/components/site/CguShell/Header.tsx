@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
-import logo from "@/assets/logos.json";
+import logo from "@/assets/logos";
 import { Button } from "@/components/ui/button";
 import type { LegalMeta } from "./types";
 

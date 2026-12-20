@@ -1,7 +1,7 @@
 import { BookOpen, ExternalLink } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { SITE } from "@/data/site";
-import logo from "@/assets/logos.json";
+import logo from "@/assets/logos";
 import { SocialLinks } from "@/components/site/SocialLinks";
 
 export function AuthShellHeroPanel({ docsUrl }: { docsUrl: string }) {
