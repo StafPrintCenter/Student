@@ -7,5 +7,5 @@ export default {
   mw: `${LOGO}/STUDENT-MW.png`,
   dc: `${LOGO}/STUDENT-DC.png`,
   dw: `${LOGO}/STUDENT-DW.png`,
-  meta: `${HERE}/all/meta/student.avif`,
+  meta: `${HERE}/all/meta/student.webp`,
 };
